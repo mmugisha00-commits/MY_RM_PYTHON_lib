@@ -19,7 +19,10 @@ class ShaftConnection:
      , _sigma_vUi , _sigma_vIi, _sigma_vUiLim , _sigma_vIiLim , _R_eU , _R_eI , _S_pU , _S_pI  \
      , _F_S , _S_S , _F_l , _F_res , _p_Fmin , _A_F , _mu , _E_U , _E_I , _nu_U , _nu_I , _Z, _Z_min , _K, _epsilon_Ui , _epsilon_Iu \
      , _G , _Rz_UI , _Rz_Iu , _S_nmin , _S_nmax , _p_Fmax , _Z_max , _P_T \
-     , _T_B , _T_A , _F_i , _p__1_Fmax , _mu_i , _T_U , _T_I, _T_room  , _S_m , _alpha_U , _alpha_I  ) =  \
+     , _T_B , _T_A , _F_i , _p__1_Fmax , _mu_i , _T_U , _T_I, _T_room  , _S_m , _alpha_U , _alpha_I  \
+     , _n_g , _p__1_Fmin , _rho_U , _T_n , _N  \
+     , _C , _alpha , _D_1 , _D_2 , _a_min , _a_max , _D_Fgem , _S_s , _rho_i   \
+     , _T_Tab , _T_tot , _T_res , _F_a , _F_aTab , _F_atot , _f_n , _p_N , _p_A , _C_A ) =  \
     sp.symbols('p_gem ,F_t ,K_lambda ,h ,h__1 ,l ,l__1 ,b ,n ,phi ,d ,T_eq ,T_nom ,K_A ,'\
                + 'F_tNom ,F_tMax ,T ,T_max ,R_e ,S_V ,R_m ,S_B ,p_toel ,f_S ,f_H '\
                +',d_gem ,e_r, e_1 ,d_r ,d_1 ,d_2 ,r ,s ,c ,sigma_toel ,L ,D ,d_3 ,d_a1 ,d_a2, m  '\
@@ -27,7 +30,10 @@ class ShaftConnection:
                +',sigma_vUi ,sigma_vIi ,sigma_vUiLim ,sigma_vIiLim ,R_eU ,R_eI ,S_pU ,S_pI '\
                +',F_S ,S_S ,F_l ,F_res ,p_Fmin ,A_F ,mu ,E_U ,E_I ,nu_U ,nu_I ,Z, Z_min ,K ,epsilon_Ui ,epsilon_Iu '\
                +',G ,Rz_UI ,Rz_Iu ,S_nmin ,S_nmax ,p_Fmax ,Z_max ,P_T '\
-               +',T_B ,T_A ,F_i ,p__1_Fmax ,mu_i ,T_U , T_I, T_room ,S_m ,alpha_U ,alpha_I ')
+               +',T_B ,T_A ,F_i ,p__1_Fmax ,mu_i ,T_U , T_I, T_room ,S_m ,alpha_U ,alpha_I '\
+               +',n_g ,p__1_Fmin ,rho_U ,T_n ,N '\
+               +',C ,alpha ,D_1 ,D_2 ,a_min ,a_max ,D_Fgem ,S_s ,rho_i '  \
+               +',T_Tab ,T_tot ,T_res ,F_a ,F_aTab ,F_atot ,f_n ,p_N ,p_A ,C_A '  )
     
     #create dictionary of symbols to be used by help function
     listOfSymbols = {\
@@ -36,12 +42,12 @@ class ShaftConnection:
       ,_K_lambda: 'K_lambda    # [] load distribution factor method C: K_lambda = 1;  method B: {tabel 12-2c}'\
       ,_h:        'h           # [mm] height of the key {tabel 12-2a}'\
       ,_h__1:     "h__1        # [mm] h' is the effective height "\
-      ,_l:        'l           # [mm] length of the key / length of the press fit'\
+      ,_l:        'l           # [mm] length of the key / length of the press fit /length of cone'\
       ,_l__1:     'l__1        # [mm] effective length of the key'\
       ,_b:        'b           # [mm] curvature width {tabel 12-2a}'\
       ,_n:        'n           # [] number of keys or number of teeth of a spline'\
       ,_phi:      'phi         # [] correction factor based on number of keys'\
-      ,_d:        'd           # [mm] diameter of the shaft, for splines: {tabel 12-3a}'\
+      ,_d:        'd           # [mm] diameter of the shaft, for splines: {tabel 12-3a} or addition for weakend section due to press fit screws (multiple ring press fit)'\
       ,_T_eq:     'T_eq        # [Nm] equivalent transmitted torque'\
       ,_T_nom:    'T_nom       # [Nm] nominal transmitted torque'\
       ,_K_A:      'K_A         # [] load factor {tabel 3-5}'\
@@ -73,7 +79,7 @@ class ShaftConnection:
       ,_d_a2:     'd_a2        # [mm] diamter a2, {tabel 12-4a}'\
       ,_m:        'm           # [] modulus, {tabel 12-4b}'\
       ,_Q_U:      'Q_U         # [] diamter ratio outer component'\
-      ,_D_F:      'D_F         # [mm] diamter: shared diamter'\
+      ,_D_F:      'D_F         # [mm] diamter: shared diamter or inner diameter Press Ring'\
       ,_D_Uu:     'D_Uu        # [mm] outer diamter outer component'\
       ,_Q_I:      'Q_I         # [] dimater ratio inner component'\
       ,_D_Ii:     'D_Ii        # [mm] inner diamter inner component'\
@@ -123,9 +129,33 @@ class ShaftConnection:
       ,_T_U:      'T_U         # [°C] mounting temperature outer component'\
       ,_T_I:      'T_I         # [°C] mounting temperature inner component'\
       ,_T_room:   'T_room      # [°C] room temperature'\
-      ,_S_m:      'S_m         # []'\
-      ,_alpha_U:  'alpha_U     # []'\
-      ,_alpha_I:  'alpha_I     # []'\
+      ,_S_m:      'S_m         # [mm] minimum required assembling clearance'\
+      ,_alpha_U:  'alpha_U     # [1/K] outer component expansion coefficient {tabel 12-6}'\
+      ,_alpha_I:  'alpha_I     # [1/K] inner component expansion coefficient {tabel 12-6}'\
+      ,_n_g:      'n_g         # [rpm] critical speed at which the minimum required pressure is reached'\
+      ,_p__1_Fmin:'p__1_Fmin   # [N/mm²] effective minimum pressure @ N=0 rpm'\
+      ,_rho_U:    'rho_U       # [kg/m³] outer component denisity'\
+      ,_T_n:      'T_n         # [Nm] transmissable torque as function of rotational speed'\
+      ,_N:        'N           # [rpm] rotationl speed of shaft'\
+      ,_C:        'C           # [] cone shape ratio or form factor {eq 12.36}'
+      ,_alpha:    'alpha       # [°] angle of conical press fit'\
+      ,_D_1:      'D_1         # [mm] minimum diameter of conical press fit'\
+      ,_D_2:      'D_2         # [mm] maximum diameter of conical press fit'\
+      ,_a_min:    'a_min       # [mm] minimum displacement distance'\
+      ,_a_max:    'a_max       # [mm] maximum displacement distance'\
+      ,_D_Fgem:   'D_Fgem      # [mm] average contact diameter'\
+      ,_S_s:      'S_s         # [] slip safety factor {1.2<->1.5}'\
+      ,_rho_i:    'rho_i       # [°] friction angle press fitting'\
+      ,_T_Tab:    'T_Tab       # [Nm] Transmittable torque of a single pressure ring'\
+      ,_T_tot:    'T_tot       # [Nm] Transmittable torque of f_n pressure rings'\
+      ,_T_res:    'T_res       # [Nm] resulting Torque for pressure rings'    
+      ,_F_a:      'F_a         # [N] Axial pressure pressure ring'\
+      ,_F_aTab:   'F_aTab      # [N] Axial pressure on a single pressure ring'\
+      ,_F_atot:   'F_atot      # [N] Total axial pressure of f_n pressure rings'\
+      ,_f_n:      'f_n         # [] numer of pressure rings'\
+      ,_p_N:      'p_N         # [N/mm²] local surface pressure on shaft'\
+      ,_p_A:      'p_A         # [N/mm²] local surface pressure on hub'\
+      ,_C_A:      'C_A         # [] form factor for hollow shafts {0.8<->1.0}'\
           }
                   
         
@@ -224,7 +254,31 @@ class ShaftConnection:
         self.T_room=self._T_room
         self.S_m=self._S_m
         self.alpha_U=self._alpha_U
-        self.alpha_I=self._alpha_I                                  
+        self.alpha_I=self._alpha_I     
+        self.n_g=self._n_g
+        self.p__1_Fmin=self._p__1_Fmin
+        self.rho_U=self._rho_U
+        self.T_n=self._T_n
+        self.N=self._N             
+        self.C=self._C
+        self.alpha=self._alpha
+        self.D_1=self._D_1
+        self.D_2=self._D_2
+        self.a_min=self._a_min
+        self.a_max=self._a_max
+        self.D_Fgem=self._D_Fgem
+        self.S_s=self._S_s
+        self.rho_i=self._rho_i
+        self.T_Tab=self._T_Tab
+        self.T_tot=self._T_tot
+        self.T_res=self._T_res
+        self.F_a=self._F_a
+        self.F_aTab=self._F_aTab
+        self.F_atot=self._F_atot
+        self.f_n=self._f_n
+        self.p_N=self._p_N
+        self.p_A=self._p_A
+        self.C_A=self._C_A                
         
                                   
     def CalcValue(self, MyExpression, p_gem=None ,F_t=None ,K_lambda=None ,h=None ,h__1=None ,l=None ,l__1=None \
@@ -239,7 +293,10 @@ class ShaftConnection:
                   ,F_S=None ,S_S=None ,F_l=None ,F_res=None ,p_Fmin=None ,A_F=None ,mu=None ,E_U=None\
                   ,E_I=None ,nu_U=None ,nu_I=None ,Z=None ,Z_min=None, K=None, epsilon_Ui=None ,epsilon_Iu=None\
                   ,G=None ,Rz_UI=None ,Rz_Iu=None ,S_nmin=None ,S_nmax=None ,p_Fmax=None ,Z_max=None ,P_T=None \
-                  ,T_B=None ,T_A=None ,F_i=None ,p__1_Fmax=None ,mu_i=None ,T_U=None ,T_I=None ,T_room=None ,S_m=None ,alpha_U=None ,alpha_I=None):
+                  ,T_B=None ,T_A=None ,F_i=None ,p__1_Fmax=None ,mu_i=None ,T_U=None ,T_I=None ,T_room=None ,S_m=None ,alpha_U=None ,alpha_I=None\
+                  ,n_g=None ,p__1_Fmin=None ,rho_U=None ,T_n=None ,N=None\
+                  ,C=None ,alpha=None ,D_1=None ,D_2=None ,a_min=None ,a_max=None ,D_Fgem=None ,S_s=None ,rho_i=None  \
+                  ,T_Tab=None ,T_tot=None, T_res=None ,F_a=None ,F_aTab=None ,F_atot=None ,f_n=None ,p_N=None ,p_A=None ,C_A=None    ):
         """
         calculate specific values, 
         use this function when evaluating for multiple values
@@ -342,6 +399,30 @@ class ShaftConnection:
                   ,self._S_m:(S_m if S_m is not None else self.S_m)\
                   ,self._alpha_U:(alpha_U if alpha_U is not None else self.alpha_U)\
                   ,self._alpha_I:(alpha_I if alpha_I is not None else self.alpha_I)\
+                  ,self._n_g:(n_g if n_g is not None else self.n_g)\
+                  ,self._p__1_Fmin:(p__1_Fmin if p__1_Fmin is not None else self.p__1_Fmin)\
+                  ,self._rho_U:(rho_U if rho_U is not None else self.rho_U)\
+                  ,self._T_n:(T_n if T_n is not None else self.T_n)\
+                  ,self._N:(N if N is not None else self.N)\
+                  ,self._C:(C if C is not None else self.C)\
+                  ,self._alpha:(alpha if alpha is not None else self.alpha)\
+                  ,self._D_1:(D_1 if D_1 is not None else self.D_1)\
+                  ,self._D_2:(D_2 if D_2 is not None else self.D_2)\
+                  ,self._a_min:(a_min if a_min is not None else self.a_min)\
+                  ,self._a_max:(a_max if a_max is not None else self.a_max)\
+                  ,self._D_Fgem:(D_Fgem if D_Fgem is not None else self.D_Fgem)\
+                  ,self._S_s:(S_s if S_s is not None else self.S_s)\
+                  ,self._rho_i:(rho_i if rho_i is not None else self.rho_i)\
+                  ,self._T_Tab:(T_Tab if T_Tab is not None else self.T_Tab)\
+                  ,self._T_tot:(T_tot if T_tot is not None else self.T_tot)\
+                  ,self._T_res:(T_res if T_res is not None else self.T_res)\
+                  ,self._F_a:(F_a if F_a is not None else self.F_a)\
+                  ,self._F_aTab:(F_aTab if F_aTab is not None else self.F_aTab)\
+                  ,self._F_atot:(F_atot if F_atot is not None else self.F_atot)\
+                  ,self._f_n:(f_n if f_n is not None else self.f_n)\
+                  ,self._p_N:(p_N if p_N is not None else self.p_N)\
+                  ,self._p_A:(p_A if p_A is not None else self.p_A)\
+                  ,self._C_A:(C_A if C_A is not None else self.C_A)\
                       }
         
         r = MyExpression.evalf(subs = values)
@@ -638,18 +719,133 @@ class ShaftConnection:
         P_T = self.T_B + self.T_A
         return P_T
     
-    def E12_21
+    def E12_21_F_i_PressFittingForce(self):
+        """ F_i = A_F * p__1_Fmax * mu_i """
+        F_i = self.A_F * self.p__1_Fmax * self.mu_i
+        return F_i
+        
+    def E12_22_T_U_TemperatureOuterPart(self):
+        """ T_U = T_room + (S_nmax+Sm)/(alpha_U.D_F) + alpha_I/alpha_U * (T_I - T_room) """
+        T_U = self.T_room + (self.S_nmax+self.S_m)/(self.alpha_U*self.D_F) + self.alpha_I/self.alpha_U * (self.T_I -self.T_room)
+        return T_U
     
-
-
-
-
-
-
-
+    def E12_23a_n_g_BoundarySpeed(self):
+        """ n_g = 60* 2 / (pi *D_Uu) * sqrt(2*p__1_Fmin / (((3 + nu_U)*(1-Q_U**2)*rho))) 
+            [n_g] in rpm:  formula 12_23a * 60 seconds
+            [rho] in kg/mm³  
+            [D_Uu] in mm
+        """
+        n_g = 60 *1E6 * 2 / (sp.pi *  self.D_Uu) * sp.sqrt( 2*self.p__1_Fmin / ((3+self.nu_U)*(1-self.Q_U)*self.rho_U)) 
+        return n_g
     
+    def E12_23b_n_g_BoundarySpeed(self):
+        """ n_g = 29.7*1E6 * sqrt(2*p__1_Fmin / (((D_Uu**2)*(1-Q_U**2)*rho))) 
+            [n_g] in rpm:  
+            [rho] in kg/mm³  
+            [D_Uu] in mm
+            [p__1_Fmin] in N/mm²
+        """
+        n_g = 29.7*1E6 * sp.sqrt( 2*self.p__1_Fmin / ((self.D_Uu**2)*(1-self.Q_U)*self.rho_U)) 
+        return n_g
+
+    def E12_24_T_n_TransmissbleTorque(self):
+        """ T_n = T * (1 - (N/n_g)**2) """
+        T_n = self.T * (1 - (self.N / self.n_g)**2)
+        return T_n
+
+    def E12_25_C_ConeRatio(self):
+        """ C = (D_1 - D_2)/l """
+        C = (self.D_1-self.D_2)/self.l 
+        return C
+        
+    def E12_26_alpha_ConicalAngle(self):
+        """ tan(alpha/2) = (D_1-D_2)/(2*l) """
+        alpha = sp.atan((self.D_1-self.D_2)/(2*self.l)) / sp.pi *180
+        return alpha
     
+    def E12_27A1_a_min_MinPressingDist(self):
+        """ a_min = (S_nmin/2) / (tan(alpha/2)) """
+        a_min = (self.S_nmin/2) / sp.tan(self.alpha/2 /180*sp.pi)
+        return a_min
     
+    def E12_27A2_a_min_MinPressingDist(self):
+        """ a_min = (Z_min + G)/2 / (tan(alpha/2)) """
+        a_min = ((self.Z_min + self.G) /2) / sp.tan(self.alpha/2 /180*sp.pi)
+        return a_min
     
+    def E12_27B1_a_max_MaxPressingDist(self):
+        """ a_min = (S_nmax/2) / (tan(alpha/2)) """
+        a_min = (self.S_nmax/2) / sp.tan(self.alpha/2 /180*sp.pi)
+        return a_min
+    
+    def E12_27B2_a_max_MaxPressingDist(self):
+        """ a_min = (Z_max + G)/2 / (tan(alpha/2)) """
+        a_min = ((self.Z_max + self.G) /2) / sp.tan(self.alpha/2 /180*sp.pi)
+        return a_min
+    
+    def E12_28A_Z_min_MinPressFit(self):
+        """ Z_min = (p_Fmin * D_Fgem*K)/ (E_U*cos(alpha/2)) """
+        Z_min = (self.p_Fmin * self.D_Fgem * self.K ) / (self.E_U - sp.cos(self.alpha/2 /180*sp.pi))
+        return Z_min
+    
+    def E12_28B_Z_max_MaxPressFit(self):
+        """ Z_max = (p_Fmax * D_Fgem*K)/ (E_U*cos(alpha/2)) """
+        Z_max = (self.p_Fmax * self.D_Fgem * self.K ) / (self.E_U - sp.cos(self.alpha/2 /180*sp.pi))
+        return Z_max
+    
+    def E12_28_A_D_Fgem_AvergeDiameter(self):
+        """ D_Fgem = (D_1+D_2)/2 """
+        D_Fgem = (self.D_1 + self.D_2)/2
+        return D_Fgem
+    
+    def E12_29_F_i_PressFitForce(self):
+        """ F_i = (2*S_S*T*sin(rho_i+alpha/2)) / (D_Fgem*mu*cos(rho_i)) """
+        F_i = (2*self.S_S * self.T * sp.sin((self.rho_i+self.alpha/2)/180*sp.pi)) / (self.D_Fgem*self.mu*self.rho_i)
+        return F_i
+    
+    def E12_29_A_rho_i_PressFitFrictionAngle(self):
+        """ tan(rho_i) = mu_i """
+        rho_i = sp.atan(self.mu_i) /sp.pi*180
+        return rho_i
+    
+    def E12_30_p_F_SurfacePressure(self):
+        """ p_F = (F_i * cos(rho_i)*cos(alpha/2)) / (D_Fgem * pi * l * sin (rho_i+alpha/2)) """
+        p_F = (self.F_i * sp.cos(self.rho_i/180*sp.pi) * sp.cos(self.alpha/2/180*sp.pi)) / (self.D_Fgem * sp.pi * self.l * sp.sin((self.rho_i+self.alpha/2)/180*sp.pi)) 
+        return p_F
+    
+    def E12_31_p_Fmin_MinSurfacePressure(self):
+        """ p_Fmin = (2 * S_S * T * cos(alpha/2)) / (D_Fgem**2 * pi * mu * l) """
+        p_Fmin = (2 * self.S_S * self.T * sp.cos(self.alpha/2/180*sp.pi)) / (sp.pi * self.mu * self.l * self.D_Fgem**2)
+        return p_Fmin
+    
+    def E12_32_T_MaxTransmissbleTorque(self):
+        """ T = (Z_min * E_U * D_Fgem * pi * mu * l) / (2 * S_S * K) """
+        T = (self.Z_min * self.E_U *self.D_Fgem * sp.pi * self.mu * self.l) / (2 * self.S_S * self.K)
+        return T
+    
+    def E12_33A_T_tot_TransmissbleTorque(self):
+        """ T_tot = T_Tab*f_n """
+        T_tot = self.T_Tab * self.f_n
+        return T_tot
+    
+    def E12_33b_F_atot_TotalAxialForce(self):
+        """ F_atot = F_aTab * f_n """
+        F_atot = self.F_aTab * self.f_n
+        return F_atot
+    
+    def E12_34_T_res_ResultungTorque(self):
+        """ T_res = sqrt(T**2 + (F_a*D_F/2)**2) """
+        T_res = sp.sqrt(self.T**2 + (self.F_a * self.D_F/2)**2)
+        return T_res
+    
+    def E12_36A_D_Uu_HubOuterDiamter(self):
+        """ D_Uu = D*sqrt((R_eU+p_N*C)/(R_eU-pN+C))+d """
+        D_Uu = self.D * sp.sqrt((self.R_eU+self.p_N*self.C) /(self.R_eU-self.P_N*self.C) ) + self.d
+        return D_Uu
+    
+    def E12_36B_DIi_HollowShaftInnerDiameter(self):
+        """ D_Ii = D_F*sqrt((R_eI-2*P_A*C)/R_eI)-d """
+        D_Ii = self.D_F * sp.sqrt((self.R_eI-2*self.p_A*self.C)/self.R_eI)
+        return D_Ii
     
     
