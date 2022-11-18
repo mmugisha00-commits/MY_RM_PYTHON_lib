@@ -181,3 +181,32 @@ def substitute(MyExp,ElInstance,**kwargs):
     return MyNewExp
 
 
+def reorderEquation(self, Lhand, ExpIn, Var2Ext):
+    """
+    Lhand:      a text with the sympbol on the left hand side, written as a text e.g. 'F_t'
+    ExpIn:      the symbolic expression for the value on the left had side
+    Var2Ext:    a ext with the name of the symbol to be extracted
+    """
+    # from the expression, create an equation
+    Eq2Use = sp.Eq(sp.symbols(Lhand),ExpIn)
+    # solve the equation for a given symbol
+    Exp_result = sp.solve(Eq2Use,sp.symbols(Var2Ext))
+    if len(Exp_result) != 1:
+        raise Warning("!!! multiple symbolic solutions found !!! " + str(len(Exp_result)) + " answers found")
+    else: 
+        return Exp_result[0] 
+  
+    
+def myHelp(Expression,ElInstance):
+    """
+    Print out the Expression and the definition of all it's variables
+    Expression: symbolic expression
+    ElInstance: MD instance or list of MD instances
+    """    
+    # print the expression
+    display(Expression)
+    # print all the relevant symbols
+    if not isinstance(ElInstance,list):
+        ElInstance = [ElInstance]
+    for E in ElInstance:       
+        for t in Expression.free_symbols: print(E.listOfSymbols[t])    

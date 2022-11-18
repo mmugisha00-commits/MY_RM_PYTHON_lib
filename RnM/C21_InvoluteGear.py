@@ -18,7 +18,7 @@ from IPython.display import display
 
 class InvoluteGear:
 
-    ( _d , _F , _sigma_H, _epsilon_y, _y_alpha, _p , _F_t , _f_HBeta , _m , _alpha , _alpha_sp, _alpha_n, _z , _d_b , _p_b , _h_a , _h_ap , _d_a , _h_v , _h_vp , _c , _d_v , _d_12 , _z_12 , _d_1 ,
+    ( _d , _F , _sigma_H, _epsilon_gama, _y_alpha, _p , _F_t , _f_HBeta , _m , _alpha , _alpha_sp, _alpha_n, _z , _d_b , _p_b , _h_a , _h_ap , _d_a , _h_v , _h_vp , _c , _d_v , _d_12 , _z_12 , _d_1 ,
       _d_2 , _z_1 , _z_2 , _omega_1 , _omega_2 , _n_1 , _n_2 , _z_bigWheel , _z_smallWheel , _d_a1 , _a_d , _u , _d_a2 ,
       _d_b1 , _d_b2 , _g_a , _p_i , _epsilon_alpha , _x , _V , _z__1_g , _z_g , _d_r1 , _d_r2 , _alpha_r , _a , _k ,
       _k__star , _x_1 , _x_2 , _V_1 , _V_2 , _d_y , _a_a , _a_sp , _e_y , _e , _Nu , _SigmaA_sti , _Deltaj_ae , _SigmaA_sni , _beta ,
@@ -33,7 +33,7 @@ class InvoluteGear:
       _sigma_VG12 , _sigma_V12 , _S_VMin , _sigma_HMax , _sigma_max , _rho , _E , _nu , _alpha_y2 , _alpha_y1 , _rho_y ,
       _sigma_HY , _sigma_HC , _Z_H , _Z_E , _sigma_H0 , _Z_epsilon , _Z_beta , _K_HTot , _Z_NT , _Z_L , _Z_vir , _Z_R ,
       _Z_M , _Z_X , _sigma_HG12 , _S_HMin , _S_H12 ) =  \
-    sp.symbols('d , F, sigma_H , epsilon_y, y_alpha, p , F_t , f_HBeta , m ,alpha ,alpha_sp ,alpha_n ,z ,d_b ,p_b ,h_a ,h_ap ,d_a ,h_v ,h_vp ,c ,d_v ,d_12 ,z_12 ,d_1 ,d_2 ,z_1 ,z_2 ,omega_1'
+    sp.symbols('d , F, sigma_H , epsilon_gama, y_alpha, p , F_t , f_HBeta , m ,alpha ,alpha_sp ,alpha_n ,z ,d_b ,p_b ,h_a ,h_ap ,d_a ,h_v ,h_vp ,c ,d_v ,d_12 ,z_12 ,d_1 ,d_2 ,z_1 ,z_2 ,omega_1'
                ' ,omega_2 ,n_1 ,n_2 ,z_bigWheel ,z_smallWheel ,d_a1 ,a_d ,u ,d_a2 ,d_b1 ,d_b2 ,g_a ,p_i ,epsilon_alpha ,x'
                ' ,V ,z__1_g ,z_g ,d_r1 ,d_r2 ,alpha_r ,a ,k ,k__star ,x_1 ,x_2 ,V_1 ,V_2 ,d_y ,a_a ,a_sp ,e_y ,e ,Nu ,SigmaA_sti'
                ' ,Deltaj_ae ,SigmaA_sni ,beta ,SigmaA_ste ,Deltaj_ai ,SigmaA_sne ,j_tMax ,j_tMin ,A_a ,a_n ,z_n ,W_k ,j_a ,d_sp ,s_a ,s_y ,'
@@ -49,7 +49,7 @@ class InvoluteGear:
     listOfSymbols = { \
             _d:              'd              # [mm] pitch circle diameter' \
             ,_F:             'F              # [N] ' \
-            ,_epsilon_y:     'epsilon_y      # []'
+            ,_epsilon_gama:     'epsilon_gama      # []'
             ,_sigma_H:       'sigma_H        # []'
             ,_y_alpha:       'y_alpha        # []'
             , _p:            'p              # [rad] pitch' \
@@ -248,7 +248,7 @@ class InvoluteGear:
         # on initialization all values will be set to their symbolic counterpart
         self.d = self._d
         self.F = self._F
-        self.epsilon_y = self._epsilon_y
+        self.epsilon_gama = self._epsilon_gama
         self.y_alpha = self._y_alpha
         self.sigma_H = self._sigma_H
         self.p = self._p
@@ -440,7 +440,7 @@ class InvoluteGear:
         self.S_H12 = self._S_H12
 
 
-    def calcValue(self, MyExpression, d=None , sigma_H=None, F=None ,epsilon_y=None , y_alpha=None ,p=None ,m=None ,F_t=None , f_HBeta=None ,alpha=None, alpha_sp=None , alpha_n=None ,z=None ,d_b=None ,p_b=None ,h_a=None
+    def calcValue(self, MyExpression, d=None , sigma_H=None, F=None ,epsilon_gama=None , y_alpha=None ,p=None ,m=None ,F_t=None , f_HBeta=None ,alpha=None, alpha_sp=None , alpha_n=None ,z=None ,d_b=None ,p_b=None ,h_a=None
                   ,h_ap=None ,d_a=None ,h_v=None ,h_vp=None ,c=None ,d_v=None ,d_12=None ,z_12=None ,d_1=None ,d_2=None
                   ,z_1=None ,z_2=None ,omega_1=None ,omega_2=None ,n_1=None ,n_2=None ,z_bigWheel=None ,z_smallWheel=None
                   ,d_a1=None ,a_d=None ,u=None ,d_a2=None ,d_b1=None ,d_b2=None ,g_a=None ,p_i=None ,epsilon_alpha=None
@@ -470,7 +470,7 @@ class InvoluteGear:
             """
 
             values = { self._d:(d if d is not None else self.d)\
-                  ,self._epsilon_y:(epsilon_y if epsilon_y is not None else self.epsilon_y)\
+                  ,self._epsilon_gama:(epsilon_gama if epsilon_gama is not None else self.epsilon_gama)\
                   ,self._p:(p if p is not None else self.p) \
                   , self._F: (F if F is not None else self.F) \
                   ,self._m:(m if m is not None else self.m) \
@@ -1220,13 +1220,13 @@ class InvoluteGear:
         return p_gem
 
     def E21_80A_PerimeterFactor(self):
-        """ K_HAlpha = epsilon_y/2 * (0.9+(0.4*c_gama*(f_pe-y_alpha)/(F_tH/b))"""
-        p_gem = self.epsilon_y / 2 * (0.9 + (0.4 * self.c_gama * (self.f_pe - self.y_alpha)/(self.F_tH / self.b)))
+        """ K_HAlpha = epsilon_gama/2 * (0.9+(0.4*c_gama*(f_pe-y_alpha)/(F_tH/b))"""
+        p_gem = self.epsilon_gama / 2 * (0.9 + (0.4 * self.c_gama * (self.f_pe - self.y_alpha)/(self.F_tH / self.b)))
         return p_gem
 
     def E21_80B_PerimeterFactor(self):
-        """ K_HAlpha = 0.9 + 0.4 * sqrt(2*(epsilon_y-1)/epsilon_y) * (c_gama*(f_pe - y_alpha)/(F_tH / b))"""
-        p_gem = 0.9 + 0.4 * sp.sqrt(2*(self.epsilon_y - 1)/self.epsilon_y) * (self.c_gama * (self.f_pe - self.y_alpha) / (self.F_tH / self.b))
+        """ K_HAlpha = 0.9 + 0.4 * sqrt(2*(epsilon_gama-1)/epsilon_gama) * (c_gama*(f_pe - y_alpha)/(F_tH / b))"""
+        p_gem = 0.9 + 0.4 * sp.sqrt(2*(self.epsilon_gama - 1)/self.epsilon_gama) * (self.c_gama * (self.f_pe - self.y_alpha) / (self.F_tH / self.b))
         return p_gem
 
     def E21_81A_LoadInfluenceForToothBaseStrength(self):
