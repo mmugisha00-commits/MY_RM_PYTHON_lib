@@ -18,7 +18,7 @@ from IPython.display import display
 
 class InvoluteGear:
 
-    ( _d , _F , _sigma_H, _epsilon_gama, _y_alpha, _p , _F_t , _f_HBeta , _m , _alpha , _alpha_sp, _alpha_n, _z , _d_b , _p_b , _h_a , _h_ap , _d_a , _h_v , _h_vp , _c , _d_v , _d_12 , _z_12 , _d_1 ,
+    ( _d , _F , _sigma_H, _y_alpha, _p , _F_t , _f_HBeta , _m , _alpha , _alpha_sp, _alpha_n, _z , _d_b , _p_b , _h_a , _h_ap , _d_a , _h_v , _h_vp , _c , _d_v , _d_12 , _z_12 , _d_1 ,
       _d_2 , _z_1 , _z_2 , _omega_1 , _omega_2 , _n_1 , _n_2 , _z_bigWheel , _z_smallWheel , _d_a1 , _a_d , _u , _d_a2 ,
       _d_b1 , _d_b2 , _g_a , _p_i , _epsilon_alpha , _x , _V , _z__1_g , _z_g , _d_r1 , _d_r2 , _alpha_r , _a , _k ,
       _k__star , _x_1 , _x_2 , _V_1 , _V_2 , _d_y , _a_a , _a_sp , _e_y , _e , _Nu , _SigmaA_sti , _Deltaj_ae , _SigmaA_sni , _beta ,
@@ -33,7 +33,7 @@ class InvoluteGear:
       _sigma_VG12 , _sigma_V12 , _S_VMin , _sigma_HMax , _sigma_max , _rho , _E , _nu , _alpha_y2 , _alpha_y1 , _rho_y ,
       _sigma_HY , _sigma_HC , _Z_H , _Z_E , _sigma_H0 , _Z_epsilon , _Z_beta , _K_HTot , _Z_NT , _Z_L , _Z_vir , _Z_R ,
       _Z_M , _Z_X , _sigma_HG12 , _S_HMin , _S_H12 ) =  \
-    sp.symbols('d , F, sigma_H , epsilon_gama, y_alpha, p , F_t , f_HBeta , m ,alpha ,alpha_sp ,alpha_n ,z ,d_b ,p_b ,h_a ,h_ap ,d_a ,h_v ,h_vp ,c ,d_v ,d_12 ,z_12 ,d_1 ,d_2 ,z_1 ,z_2 ,omega_1'
+    sp.symbols('d , F, sigma_H , y_alpha, p , F_t , f_HBeta , m ,alpha ,alpha_sp ,alpha_n ,z ,d_b ,p_b ,h_a ,h_ap ,d_a ,h_v ,h_vp ,c ,d_v ,d_12 ,z_12 ,d_1 ,d_2 ,z_1 ,z_2 ,omega_1'
                ' ,omega_2 ,n_1 ,n_2 ,z_bigWheel ,z_smallWheel ,d_a1 ,a_d ,u ,d_a2 ,d_b1 ,d_b2 ,g_a ,p_i ,epsilon_alpha ,x'
                ' ,V ,z__1_g ,z_g ,d_r1 ,d_r2 ,alpha_r ,a ,k ,k__star ,x_1 ,x_2 ,V_1 ,V_2 ,d_y ,a_a ,a_sp ,e_y ,e ,Nu ,SigmaA_sti'
                ' ,Deltaj_ae ,SigmaA_sni ,beta ,SigmaA_ste ,Deltaj_ai ,SigmaA_sne ,j_tMax ,j_tMin ,A_a ,a_n ,z_n ,W_k ,j_a ,d_sp ,s_a ,s_y ,'
@@ -46,209 +46,212 @@ class InvoluteGear:
                'sigma_V12 ,S_VMin ,sigma_HMax ,sigma_max ,rho ,E ,nu ,alpha_y2 ,alpha_y1 ,rho_y ,sigma_HY ,sigma_HC ,Z_H'
                ' ,Z_E ,sigma_H0 ,Z_epsilon ,Z_beta ,K_HTot ,Z_NT ,Z_L ,Z_vir ,Z_R ,Z_M ,Z_X ,sigma_HG12 ,S_HMin ,S_H12 ')
 
-    listOfSymbols = { \
-            _d:              'd              # [mm] pitch circle diameter' \
-            ,_F:             'F              # [N] ' \
-            ,_epsilon_gama:     'epsilon_gama      # []'
-            ,_sigma_H:       'sigma_H        # []'
-            ,_y_alpha:       'y_alpha        # []'
-            , _p:            'p              # [rad] pitch' \
-            , _m:            'm              # [mm] modulus which is pitch dependent' \
-            , _F_t:          'F_t            # [] ' \
-            , _f_HBeta:      'f-HBeta        # [] ' \
-            , _alpha:        'alpha          # [rad] pressure angle (profile angle) according to DIN 867 ' \
-            , _alpha_sp:     'alpha_sp       # [rad] ' \
-            , _alpha_n:      'alpha_n        # [rad] ' \
-            , _z:            'z              # [] number of teeth' \
-            , _d_b:          'd_b            # [mm] circle base diameter' \
-            , _p_b:          'p_b            # [mm] perimeter base pitch' \
-            , _h_a:          'h_a            # [] roll of circle' \
-            , _h_ap:         'h_ap           # []' \
-            , _d_a:          'd_a            # [] ' \
-            , _h_v:          'h_v            # []' \
-            , _h_vp:         'h_vp           # []' \
-            , _c:            'c              # [] top clearance for gear according to DIN867' \
-            , _d_v:          'd_v            # []' \
-            , _d_12:         'd_12           # [] pitch circle diameters 𝑑1 and 𝑑2 (index 1 for driver 1,'
-                                                  ' index 2 for follower 2) ' \
-            , _z_12:         'z_12           # []' \
-            , _d_1:          'd_1            # [] pitch circle diameter of small wheel' \
-            , _d_2:          'd_2            # [] pitch circle diameter of big wheel' \
-            , _z_1:          'z_1            # [] # of tooth of small wheel' \
-            , _z_2:          'z_2            # [] # of tooth of big wheel' \
-            , _omega_1:      'omega_1        # [rad/s] angular velocity' \
-            , _omega_2:      'omega_2        # [rad/s] angular velocity' \
-            , _n_1:          'n_1            # []' \
-            , _n_2:          'n_2            # []' \
-            , _z_bigWheel:   'z_bigWheel     # [] # of tooth of big wheel' \
-            , _z_smallWheel: 'z_smallWheel   # [] # of tooth of small wheel' \
-            , _d_a1:          'd_a1          # [] top circle diameter according to equation (21.6)'\
-            , _a_d:           'a_d           # [mm] zero-profile shift distance according to equation (21.8)' \
-            , _u:             'u             # [] tooth ratio z_2/z_1 ' \
-            , _d_a2:          'd_a2          # [] top circle diameter according to equation (21.6)' \
-            , _d_b1:          'd_b1          # [] base circle diameter according to equation (21.2)' \
-            , _d_b2:          'd_b2          # [] base circle diameter according to equation (21.2)' \
-            , _g_a:           'g_a           # [] engagement path 21.12' \
-            , _p_i:           'p_i           # [] engagement pitch' \
-            , _epsilon_alpha: 'epsilon_alpha # [] engagement quotient 21.13' \
-            , _x:             'x             # [] The profile shift factor 𝑥 (as part of the modulus)' \
-            , _V:             'V             # [] distance shifted from pitch of circle 21.15' \
-            , _z__1_g:        'z__1_g        # [] practical limit number of teeth ' \
-            , _z_g:           'z_g           # [] e limit number or minimum number of teeth' \
-            , _d_r1:          'd_r1          # []  operating rolling circles diameter' \
-            , _d_r2:          'd_r2          # [] operating rolling circles diameter' \
-            , _alpha_r:       'alpha_r       # [] roller pressure angle' \
-            , _a:             'a             # [] specific center distance' \
-            , _k:             'k             # [] e addendum factor' \
-            , _k__star:       'k__star       # []  𝑦 − 𝛴𝑥 Addendum change factor, when y is the pitch circle distance '
-                                                   'factor from (21.20)' \
-            , _x_1:           'x_1           # [] Profile shift factor of pinion 1' \
-            , _x_2:           'x_2           # [] Profile shift factor of  wheel 2' \
-            , _V_1:           'V_1           # [] distance shifted from pitch of circle 21.15' \
-            , _V_2:           'V_2           # [] distance shifted from pitch of circle 21.15' \
-            , _d_y:           'd_y           # [] halve tooth thickness angle 𝜓 (see also figure 21-1)' \
-            , _a_a:           'a_a           # []' \
-            , _a_sp:          'a_sp          # []' \
-            , _e_y:           'e_y           # [] hole width' \
-            , _e:             'e             # []' \
-            , _Nu:            'Nu            # [] Half tooth space angle' \
-            , _SigmaA_sti:    'SigmaA_sti    # [] minimum theoretical radial play follows from the tooth thickness deviations ( transverse cross-section)' \
-            , _Deltaj_ae:     'Deltaj_ae     # []' \
-            , _SigmaA_sni:    'SigmaA_sni    # [] minimum theoretical radial play follows from the tooth thickness deviations ( normal cross-section)' \
-            , _beta:          'beta          # []' \
-            , _SigmaA_ste:    'SigmaA_ste    # [] maximum theoretical radial play follows from the tooth thickness deviations ( transverse cross-section)' \
-            , _Deltaj_ai:     'Deltaj_ai     # []' \
-            , _SigmaA_sne:    'SigmaA_sne    # []  maximum theoretical radial play follows from the tooth thickness deviations ( normal cross-section)' \
-            , _j_tMax:        'j_tMax        # []' \
-            , _j_tMin:        'j_tMin        # []' \
-            , _A_a:           'A_a           # []' \
-            , _a_n:           'a_n           # []' \
-            , _z_n:           'z_n           # []' \
-            , _W_k:           'W_k           # []' \
-            , _j_a:           'j_a           # []' \
-            , _d_sp:          'd_sp          # []' \
-            , _s_a:           's_a           # [] tooth thickness at top of circle ' \
-            , _s_y:           's_y           # [] half tooth thickness angle 𝜓 (see also figure 21-1)' \
-            , _epsilon_a:     'epsilon_a     # []' \
-            , _x_limit:       'x_limit       # []' \
-            , _i:             'i             # []' \
-            , _d_v12:         'd_v12         # []' \
-            , _i_1:           'i_1           # []' \
-            , _i_2:           'i_2           # []' \
-            , _i_n:           'i_n           # []' \
-            , _u_1:           'u_1           # []' \
-            , _u_2:           'u_2           # []' \
-            , _u_n:           'u_n           # []' \
-            , _m__1_n:        'm__1_n        # []' \
-            , _d_shaft:       'd_shaft       # []' \
-            , _m__2_n:        'm__2_n        # []' \
-            , _m__3_n:        'm__3_n        # []' \
-            , _phi_d:         'phi_d         # []' \
-            , _sigma_FVLim1:  'sigma_FVLim1  # []' \
-            , _T_1eq:         'T_1eq         # []' \
-            , _T_1:           'T_1           # []' \
-            , _sigma_HLim:    'sigma_HLim    # []' \
-            , _T_1Nom:        'T_1Nom        # []' \
-            , _F_t1:          'F_t1          # []' \
-            , _T_2Nom:        'T_2Nom        # []' \
-            , _F_t2:          'F_t2          # []' \
-            , _F_t12:         'F_t12         # []' \
-            , _F_bn12:        'F_bn12        # []' \
-            , _T_12:          'T_12          # []' \
-            , _d_r12:         'd_r12         # []' \
-            , _F_r12:         'F_r12         # []' \
-            , _F_a12:         'F_a12         # []' \
-            , _K_v:           'K_v           # []' \
-            , _K_1:           'K_1           # []' \
-            , _K_A:           'K_A           # []' \
-            , _b:             'b             # []' \
-            , _K_2:           'K_2           # []' \
-            , _K_3:           'K_3           # []' \
-            , _K_HBeta:       'K_HBeta       # []' \
-            , _K_VBeta:       'K_VBeta       # []' \
-            , _F_betaY:       'F_betaY       # []' \
-            , _F_m:           'F_m           # []' \
-            , _N_f:           'N_f           # []' \
-            , _f_as:          'f_as          # []' \
-            , _K__1:          'K__1          # []' \
-            , _l:             'l             # []' \
-            , _s:             's             # []' \
-            , _d_as:          'd_as          # []' \
-            , _f_ma:          'f_ma          # []' \
-            , _q_H:           'q_H           # []' \
-            , _F_betaX:       'F_betaX       # []' \
-            , _F_betaXMin:    'F_betaXMin    # []' \
-            , _y_beta:        'y_beta        # []' \
-            , _N_v:           'N_v           # []' \
-            , _h:             'h             # []' \
-            , _K_HAlpha:      'K_HAlpha      # []' \
-            , _K_VAlpha:      'K_VAlpha      # []' \
-            , _c_gama:        'c_gama        # []' \
-            , _f_pe:          'f_pe          # []' \
-            , _y_a:           'y_a           # []' \
-            , _F_tH:          'F_tH          # []' \
-            , _epsilon_gama:  'epsilon_gama  # []' \
-            , _K_VTot:        'K_VTot        # []' \
-            , _K_V:           'K_V           # []' \
-            , _K_VX:          'K_VX          # []' \
-            , _M:             'M             # []' \
-            , _W:             'W             # []' \
-            , _sigma_b:       'sigma_b       # []' \
-            , _alpha_Fin:     'alpha_Fin     # []' \
-            , _H_Fin:         'H_Fin         # []' \
-            , _s_Vn:          's_Vn          # []' \
-            , _alpha_w:       'alpha_w       # []' \
-            , _Y_Va:          'Y_Va          # []' \
-            , _sigma_V0:      'sigma_V0      # []' \
-            , _m_n:           'm_n           # []' \
-            , _Y_Ka:          'Y_Ka          # []' \
-            , _Y_epsilon:     'Y_epsilon     # []' \
-            , _Y_beta:        'Y_beta        # []' \
-            , _sigma_V012:    'sigma_V012    # []' \
-            , _sigma_VG:      'sigma_VG      # []' \
-            , _sigma_VLim:    'sigma_VLim    # []' \
-            , _Y_ST:          'Y_ST          # []' \
-            , _Y_NT:          'Y_NT          # []' \
-            , _Y_deltaRelT:   'Y_deltaRelT   # []' \
-            , _Y_RRelT:       'Y_RRelT       # []' \
-            , _Y_X:           'Y_X           # []' \
-            , _S_V12:         'S_V12         # []' \
-            , _sigma_VG12:    'sigma_VG12    # []' \
-            , _sigma_V12:     'sigma_V12     # []' \
-            , _S_VMin:        'S_VMin        # []' \
-            , _sigma_HMax:    'sigma_HMax    # []' \
-            , _sigma_max:     'sigma_max     # []' \
-            , _rho:           'rho           # []' \
-            , _E:             'E             # []' \
-            , _nu:            'nu            # []' \
-            , _alpha_y2:      'alpha_y2      # [] Pressure angle from 𝑐𝑜𝑠 𝛼𝑦 = 𝑑 ⋅ 𝑐𝑜𝑠 𝛼 ∕ 𝑑�' \
-            , _alpha_y1:      'alpha_y1      # [] Pressure angle from 𝑐𝑜𝑠 𝛼𝑦 = 𝑑 ⋅ 𝑐𝑜𝑠 𝛼 ∕ 𝑑�' \
-            , _rho_y:         'rho_y         # []' \
-            , _sigma_HY:      'sigma_HY      # []' \
-            , _sigma_HC:      'sigma_HC      # []' \
-            , _Z_H:           'Z_H           # []' \
-            , _Z_E:           'Z_E           # []' \
-            , _sigma_H0:      'sigma_H0      # []' \
-            , _Z_epsilon:     'Z_epsilon     # []' \
-            , _Z_beta:        'Z_beta        # []' \
-            , _K_HTot:        'K_HTot        # []' \
-            , _Z_NT:          'Z_NT          # []' \
-            , _Z_L:           'Z_L           # []' \
-            , _Z_vir:         'Z_vir         # []' \
-            , _Z_R:           'Z_R           # []' \
-            , _Z_M:           'Z_M           # []' \
-            , _Z_X:           'Z_X           # []' \
-            , _sigma_HG12:    'sigma_HG12    # []' \
-            , _S_HMin:        'S_HMin        # []' \
-            , _S_H12:         'S_H12         # []' \
-            }
+    listOfSymbols = {
+        _d:               'd              # [mm] pitch circle diameter' \
+        , _F:             'F              # [N] ' \
+        , _epsilon_gama:  'epsilon_gama   # [] paasage ratio '
+        , _sigma_H:       'sigma_H        # []'
+        , _y_alpha:       'y_alpha        # []'
+        , _p:             'p              # [rad] pitch' \
+        , _m:             'm              # [mm] modulus which is pitch dependent' \
+        , _F_t:           'F_t            # [N] nominal circumferential force ' \
+        , _f_HBeta:       'f_HBeta        # [] ' \
+        , _alpha:         'alpha          # [rad] pressure angle (profile angle) according to DIN 867 ' \
+        , _alpha_sp:      'alpha_sp       # [rad] ' \
+        , _alpha_n:       'alpha_n        # [rad] ' \
+        , _z:             'z              # [] number of teeth' \
+        , _d_b:           'd_b            # [mm] circle base diameter' \
+        , _p_b:           'p_b            # [mm] perimeter base pitch' \
+        , _h_a:           'h_a            # [] roll of circle' \
+        , _h_ap:          'h_ap           # []' \
+        , _d_a:           'd_a            # [] ' \
+        , _h_v:           'h_v            # []' \
+        , _h_vp:          'h_vp           # []' \
+        , _c:             'c              # [mm] top clearance for gear according to DIN867' \
+        , _d_v:           'd_v            # []' \
+        , _d_12:          'd_12           # [mm] pitch circle diameters 𝑑1 and 𝑑2 (index 1 for driver 1,'
+                                            ' index 2 for follower 2) ' \
+        , _z_12:          'z_12           # []' \
+        , _d_1:           'd_1            # [mm] pitch circle diameter of small wheel' \
+        , _d_2:           'd_2            # [mm] pitch circle diameter of big wheel' \
+        , _z_1:           'z_1            # [] # of tooth of small wheel' \
+        , _z_2:           'z_2            # [] # of tooth of big wheel' \
+        , _omega_1:       'omega_1        # [rad/s] angular velocity' \
+        , _omega_2:       'omega_2        # [rad/s] angular velocity' \
+        , _n_1:           'n_1            # []' \
+        , _n_2:           'n_2            # []' \
+        , _z_bigWheel:    'z_bigWheel     # [] # of tooth of big wheel' \
+        , _z_smallWheel:  'z_smallWheel   # [] # of tooth of small wheel' \
+        , _d_a1:          'd_a1           # [mm] top circle diameter according to equation (21.6)' \
+        , _a_d:           'a_d            # [mm] zero-profile shift distance according to equation (21.8)' \
+        , _u:             'u              # [] tooth ratio z_2/z_1 ' \
+        , _d_a2:          'd_a2           # [mm] top circle diameter according to equation (21.6)' \
+        , _d_b1:          'd_b1           # [mm] base circle diameter according to equation (21.2)' \
+        , _d_b2:          'd_b2           # [mm] base circle diameter according to equation (21.2)' \
+        , _g_a:           'g_a            # [] engagement path 21.12' \
+        , _p_i:           'p_i            # [] engagement pitch' \
+        , _epsilon_alpha: 'epsilon_alpha  # [] engagement quotient 21.13' \
+        , _x:             'x              # [] The profile shift factor 𝑥 (as part of the modulus)' \
+        , _V:             'V              # [mm] distance shifted from pitch of circle 21.15' \
+        , _z__1_g:        'z__1_g         # [] practical limit number of teeth ' \
+        , _z_g:           'z_g            # []  limit number or minimum number of teeth' \
+        , _d_r1:          'd_r1           # [mm]  operating rolling circles diameter' \
+        , _d_r2:          'd_r2           # [mm] operating rolling circles diameter' \
+        , _alpha_r:       'alpha_r        # [rad] roller pressure angle' \
+        , _a:             'a              # [mm] specific center distance' \
+        , _k:             'k              # [] addendum factor' \
+        , _k__star:       'k__star        # []  𝑦 − 𝛴𝑥 Addendum change factor, when y is the pitch circle distance '
+                                            'factor from (21.20)' \
+        , _x_1:           'x_1            # [] Profile shift factor of pinion 1' \
+        , _x_2:           'x_2            # [] Profile shift factor of  wheel 2' \
+        , _V_1:           'V_1            # [mm] distance shifted from pitch of circle 21.15' \
+        , _V_2:           'V_2            # [mm] distance shifted from pitch of circle 21.15' \
+        , _d_y:           'd_y            # [rad] halve tooth thickness angle 𝜓 (see also figure 21-1)' \
+        , _a_a:           'a_a            # []' \
+        , _a_sp:          'a_sp           # []' \
+        , _e_y:           'e_y            # [mm] hole width' \
+        , _e:             'e              # []' \
+        , _Nu:            'Nu             # [] Half tooth space angle' \
+        , _SigmaA_sti:    'SigmaA_sti     # [] minimum theoretical radial play follows from the tooth thickness deviations ( transverse cross-section)' \
+        , _Deltaj_ae:     'Deltaj_ae      # []' \
+        , _SigmaA_sni:      'SigmaA_sni   # [] minimum theoretical radial play follows from the tooth thickness deviations ( normal cross-section)' \
+        , _beta:          'beta           # [rad]' \
+        , _SigmaA_ste:    'SigmaA_ste     # [] maximum theoretical radial play follows from the tooth thickness deviations ( transverse cross-section)' \
+        , _Deltaj_ai:     'Deltaj_ai      # []' \
+        , _SigmaA_sne:    'SigmaA_sne   # [] maximum theoretical radial play follows from the tooth thickness deviations ( normal cross-section)' \
+        , _j_tMax:        'j_tMax         # [] Maximal theoretical radial play' \
+        , _j_tMin:        'j_tMin         # [] Minimum theoretical radial play' \
+        , _A_a:           'A_a            # []' \
+        , _a_n:           'a_n            # []' \
+        , _z_n:           'z_n            # []virtual number of teeth (number of teeth of the replacement cylindrical '
+                                            'wheel, with straight teeth = 𝑧)' \
+        , _W_k:           'W_k            # [] Nominal size for tooth width' \
+        , _j_a:           'j_a            # []' \
+        , _d_sp:          'd_sp           # [] teeth diameter when becoming pointed' \
+        , _s_a:           's_a            # [] tooth thickness at top of circle ' \
+        , _s_y:           's_y            # [] halve tooth thickness angle 𝜓 (see also figure 21-1)' \
+        , _epsilon_a:     'epsilon_a      # [] engagment quotient' \
+        , _x_limit:       'x_limit        # [] boundary value for x' \
+        , _i:             'i              # [] gear ratio' \
+        , _d_v12:         'd_v12          # [] pitch circl diameters for driver(1) and follower(2)' \
+        , _i_1:           'i_1            # [] gear ratio of wheel 1' \
+        , _i_2:           'i_2            # [] gear ratio of wheel 2' \
+        , _i_n:           'i_n            # [] gear ration of wheel n' \
+        , _u_1:           'u_1            # [] Ratio number of teeth of wheel 1' \
+        , _u_2:           'u_2            # [] Ratio number of teeth of wheel 1' \
+        , _u_n:           'u_n            # [] ratio number of teeth of wheel n' \
+        , _m__1_n:        'm__1_n         # [] modulus for pinion on shaft or pinion-shaft' \
+        , _d_shaft:       'd_shaft        # [mm] diameter of shaft' \
+        , _m__2_n:        'm__2_n         # [] modulus for shaft distance a' \
+        , _m__3_n:        'm__3_n         # [] modulus for shaft distance a' \
+        , _phi_d:         'phi_d          # [] width-diameter ratio according to table 21-14a' \
+        , _sigma_FVLim1:  'sigma_FVLim1   # [] resistance to tooth fracture of the pinion tooth base according to '
+                                             'tables 20-1 and 20-2' \
+        , _T_1eq:         'T_1eq          # [Nm] torque to be transmitted through the gear pair' \
+        , _T_1:           'T_1            # [NM]' \
+        , _sigma_HLim:    'sigma_HLim     # [] resistance to flank damage of the softest material according to '
+                                            'ables 20-1 and 20-2' \
+        , _T_1Nom:        'T_1Nom         # [Nm] nominal torque' \
+        , _F_t1:          'F_t1           # [N] nominal circumferential force' \
+        , _T_2Nom:        'T_2Nom         # [Nm] Nominal torque' \
+        , _F_t2:          'F_t2           # [N] nominal circumferential force' \
+        , _F_t12:         'F_t12          # [N] nominal circumferential force' \
+        , _F_bn12:        'F_bn12         # [N] Tooth normal forces' \
+        , _T_12:          'T_12           # [Nm] torque for circles 1 and 2' \
+        , _d_r12:         'd_r12          # [mm] diameters for roller circles 1 and 2' \
+        , _F_r12:         'F_r12          # [N] radial forces' \
+        , _F_a12:         'F_a12          # [N] axial forces' \
+        , _K_v:           'K_v            # [] Dynamic factor' \
+        , _K_1:           'K_1            # [] factors according to table 21-15' \
+        , _K_A:           'K_A            # [] Operating factor table 3-5' \
+        , _b:             'b              # [mm] tooth width, with unequal wheel width the smallest tooth width' \
+        , _K_2:           'K_2            # [] factors according to table 21-15' \
+        , _K_3:           'K_3            # [] = 0,01 ⋅ 𝑧1⋅ 𝑣𝑡⋅ √𝑢2 ∕ (1 +𝑢2) ≤ 10 m/s' \
+        , _K_HBeta:       'K_HBeta        # [] Load concentration factors table 21-18' \
+        , _K_VBeta:       'K_VBeta        # [] Load concentration factors table 21-18' \
+        , _F_betaY:       'F_betaY        # []  effective flank line deviation tbable 21-17' \
+        , _F_m:           'F_m            # [N] Average load' \
+        , _N_f:           'N_f            # []' \
+        , _f_as:          'f_as           # []  flank line deviation due to deformation table 21-16a or equation 21.75' \
+        , _K__1:          'K__1           # [] factor that takes into account the pinion position relative to the '
+                                              'bearings, depending on 𝑠 and 𝑙; values according to table 21-16b' \
+        , _l:             'l              # []' \
+        , _s:             's              # []' \
+        , _d_as:          'd_as           # [mm] pinion shaft diameter' \
+        , _f_ma:          'f_ma           # [micro meter] manufacturing-dependent flank deviation' \
+        , _q_H:           'q_H            # [1]' \
+        , _F_betaX:       'F_betaX        # [] Deviation from the flank line' \
+        , _F_betaXMin:    'F_betaXMin     # [] Minimum deviation from the flank line' \
+        , _y_beta:        'y_beta         # [] run in value table 21-17' \
+        , _N_v:           'N_v            # [] Factor for tooth base' \
+        , _h:             'h              # [mm] tooth height' \
+        , _K_HAlpha:      'K_HAlpha       # [] Perimeter factor tab;e 21-19' \
+        , _K_VAlpha:      'K_VAlpha       # [] Perimeter factor tab;e 21-19' \
+        , _c_gama:        'c_gama         # [] Engagement rigidity' \
+        , _f_pe:          'f_pe           # [] Maximum value for engagement pitch deviation table 21-19b' \
+        , _y_a:           'y_a            # [] inloopwaarde; value according to table 21-19c' \
+        , _F_tH:          'F_tH           # [] relevant circumferential force, 𝐹𝑡𝐻 = 𝐹𝑡⋅ 𝐾𝐴 ⋅ 𝐾𝐻⋅ 𝐾' \
+        , _K_VTot:        'K_VTot         # [] resulting load influence according to equation (21.81)' \
+        , _K_V:           'K_V            # []' \
+        , _K_VX:          'K_VX           # []' \
+        , _M:             'M              # []' \
+        , _W:             'W              # []' \
+        , _sigma_b:       'sigma_b        # [] Nominal bending stress' \
+        , _alpha_Fin:     'alpha_Fin      # []' \
+        , _H_Fin:         'H_Fin          # []' \
+        , _s_Vn:          's_Vn           # []' \
+        , _alpha_w:       'alpha_w        # []' \
+        , _Y_Va:          'Y_Va           # [] sahpe factor table 21-20a' \
+        , _sigma_V0:      'sigma_V0       # [] local tooth root stress according to equation (21.82)' \
+        , _m_n:           'm_n            # [] resulting load influence according to equation (21.81)' \
+        , _Y_Ka:          'Y_Ka           # [] Notch factor table 21-20a' \
+        , _Y_epsilon:     'Y_epsilon      # [] Engagment factor table 21-20b' \
+        , _Y_beta:        'Y_beta         # [] Tooth angle factor table 21-20c' \
+        , _sigma_V012:    'sigma_V012     # [] local tooth root stress according to equation (21.82' \
+        , _sigma_VG:      'sigma_VG       # [] permissible tooth-base stress' \
+        , _sigma_VLim:    'sigma_VLim     # [] nominal tooth base fatigue strength against bending of the test wheels'
+                                             ' according to table 20-1 and table 20-2' \
+        , _Y_ST:          'Y_ST           # [] From notch factor for test wheels ' \
+        , _Y_NT:          'Y_NT           # [] Life span factor table 21-21a' \
+        , _Y_deltaRelT:   'Y_deltaRe lT   # [] Relative support factor from table 21-21b' \
+        , _Y_RRelT:       'Y_RRelT        # [] Relative roughness factor from table 21-21d' \
+        , _Y_X:           'Y_X            # [] Size factor table 21-21d' \
+        , _S_V12:         'S_V12          # [] safety of the tooth-base strength for pinion and wheel' \
+        , _sigma_VG12:    'sigma_VG12     # []permissible tooth-base stress for pinion and wheel' \
+        , _sigma_V12:     'sigma_V12      # [] nominal tooth base fatigue strength for pinion and wheel' \
+        , _S_VMin:        'S_VMin         # [] minimum safety factor for the foot load.' \
+        , _sigma_HMax:    'sigma_HMax     # [] max stress according to Hertz result' \
+        , _sigma_max:     'sigma_max      # [] max stress' \
+        , _rho:           'rho            # [] reduced radius of curveture' \
+        , _E:             'E              # [] Young\'s Modulus' \
+        , _nu:            'nu             # [] Poisson coefficient' \
+        , _alpha_y2:      'alpha_y2       # [] Pressure angle from 𝑐𝑜𝑠 𝛼𝑦 = 𝑑 ⋅ 𝑐𝑜𝑠 𝛼 ∕ 𝑑�' \
+        , _alpha_y1:      'alpha_y1       # [] Pressure angle from 𝑐𝑜𝑠 𝛼𝑦 = 𝑑 ⋅ 𝑐𝑜𝑠 𝛼 ∕ 𝑑�' \
+        , _rho_y:         'rho_y          # [] radius of curveture' \
+        , _sigma_HY:      'sigma_HY       # [] Egagement position Y' \
+        , _sigma_HC:      'sigma_HC       # [] Stress in pole C' \
+        , _Z_H:           'Z_H            # [] Geometry facotr 𝑍𝐻 = 2 ⋅ 𝑐𝑜𝑠 𝛽𝑏 ∕ 𝑐𝑜𝑠2 𝛼𝑡⋅ 𝑡𝑎𝑛 𝛼𝑟𝑡,' \
+        , _Z_E:           'Z_E            # [] Elasticity factor  √0,175 ⋅ 𝐸.,  𝐸 = (2 ⋅ 𝐸1 ⋅ 𝐸2) ∕ (𝐸1 + 𝐸2) ' \
+        , _sigma_H0:      'sigma_H0       # [] Contact stress' \
+        , _Z_epsilon:     'Z_epsilon      # [] Engagement factor  values from table 21-22c' \
+        , _Z_beta:        'Z_beta         # [] Tooth angle factor  𝑍𝛽 = √cos ' \
+        , _K_HTot:        'K_HTot         # [] Load influence factor equation 21.81' \
+        , _Z_NT:          'Z_NT           # [] Life span factor table 21-23d' \
+        , _Z_L:           'Z_L            # [] Viscosity factor table 21-23a' \
+        , _Z_vir:         'Z_vir          # [] Sliding factor table 21-23b' \
+        , _Z_R:           'Z_R            # [] Roughness factor table 21-23c' \
+        , _Z_M:           'Z_M            # [] Material Combination factor table 21-23e' \
+        , _Z_X:           'Z_X            # [] Size factor table 21-21d' \
+        , _sigma_HG12:    'sigma_HG12     # [] Allowable flank stress for circle 1 and 2' \
+        , _S_HMin:        'S_HMin         # [] required minimum safety for contact strength' \
+        , _S_H12:         'S_H12          # [] Safety flank strength' \
+        }
 
     def __init__(self):
 
         # on initialization all values will be set to their symbolic counterpart
         self.d = self._d
         self.F = self._F
-        self.epsilon_gama = self._epsilon_gama
         self.y_alpha = self._y_alpha
         self.sigma_H = self._sigma_H
         self.p = self._p
@@ -298,7 +301,7 @@ class InvoluteGear:
         self.alpha_r = self._alpha_r
         self.a = self._a
         self.k = self._k
-        self.k__star= self._k__star  #Need to see how to write the k__star
+        self.k__star = self._k__star  #Need to see how to write the k__star
         self.x_1 = self._x_1
         self.x_2 = self._x_2
         self.V_1 = self._V_1
@@ -440,7 +443,7 @@ class InvoluteGear:
         self.S_H12 = self._S_H12
 
 
-    def calcValue(self, MyExpression, d=None , sigma_H=None, F=None ,epsilon_gama=None , y_alpha=None ,p=None ,m=None ,F_t=None , f_HBeta=None ,alpha=None, alpha_sp=None , alpha_n=None ,z=None ,d_b=None ,p_b=None ,h_a=None
+    def calcValue(self, MyExpression, d=None , sigma_H=None, F=None , y_alpha=None ,p=None ,m=None ,F_t=None , f_HBeta=None ,alpha=None, alpha_sp=None , alpha_n=None ,z=None ,d_b=None ,p_b=None ,h_a=None
                   ,h_ap=None ,d_a=None ,h_v=None ,h_vp=None ,c=None ,d_v=None ,d_12=None ,z_12=None ,d_1=None ,d_2=None
                   ,z_1=None ,z_2=None ,omega_1=None ,omega_2=None ,n_1=None ,n_2=None ,z_bigWheel=None ,z_smallWheel=None
                   ,d_a1=None ,a_d=None ,u=None ,d_a2=None ,d_b1=None ,d_b2=None ,g_a=None ,p_i=None ,epsilon_alpha=None
@@ -470,7 +473,6 @@ class InvoluteGear:
             """
 
             values = { self._d:(d if d is not None else self.d)\
-                  ,self._epsilon_gama:(epsilon_gama if epsilon_gama is not None else self.epsilon_gama)\
                   ,self._p:(p if p is not None else self.p) \
                   , self._F: (F if F is not None else self.F) \
                   ,self._m:(m if m is not None else self.m) \
