@@ -802,14 +802,15 @@ class InvoluteGear:
         return p_gem
 
     def E21_9C_Transmission(self):
-        """i = d_1/d_2"""
-        p_gem = self.d_1 / self.d_2
+        """i = d_2/d_1"""
+        p_gem = self.d_2 / self.d_1
         return p_gem
 
     def E21_9D_Transmission(self):
-        """i = z_1/z_2"""
-        p_gem = self.z_1 / self.z_2
+        """i = z_2/z_1"""
+        p_gem = self.z_2 / self.z_1
         return p_gem
+    
     def E21_10A_ToothRation(self):
         """ u = z_bigWheel / z_smallWheel"""
         p_gem = self.z_bigWheel / self.z_smallWheel

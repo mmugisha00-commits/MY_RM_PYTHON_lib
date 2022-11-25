@@ -23,9 +23,9 @@ class Belt:
      , _psi, _v_1, _v_2\
      , _i, _d_1, _d_2, _t\
      , _sigma_1 , _sigma_2 , _sigma_b , _sigma_c , _sigma_N , _sigma_tot , _sigma_max , _sigma_S , _E_b\
-     , _b, _e, _P, _P__1, _K_A, _T_nom, _v_opt\
-     , _d_dg , _d_dk , _z_g , _z_k , _beta_k , _e__1, _e__1_LL , _e__1_UL , _p , _L_d , _L , _L__1 , _x , _y , _b__1  \
-     , _F__1_t , _P_N , _U_z , _c_1 , _c_2 , _P_spec , _T_max , _T_spec , _epsilon_1 , _epsilon_2 , _k_1 , _epsilon_tot, _z, _z_i  \
+     , _b, _e, _P, _Pprime, _K_A, _T_nom, _v_opt\
+     , _d_dg , _d_dk , _z_g , _z_k , _beta_k , _eprime, _eprime_LL , _eprime_UL , _p , _L_d , _L , _Lprime , _x , _y , _bprime  \
+     , _Fprime_t , _P_N , _U_z , _c_1 , _c_2 , _P_spec , _T_max , _T_spec , _epsilon_1 , _epsilon_2 , _k_1 , _epsilon_tot, _z, _z_i  \
      , _d_w , _d_d , _h_b , _n , _zz, _f_B , _F_max , _n_1 , _n_2 , _T_1 , _T_2 , _eta) =  \
     sp.symbols('F_t, F_N, mu, muprime, alpha'\
                 +',F_1,F_2,k'\
@@ -36,9 +36,9 @@ class Belt:
                 +',psi, v_1, v_2'\
                 +',i, d_1, d_2, t'\
                 +',sigma_1 ,sigma_2 ,sigma_b ,sigma_c ,sigma_N ,sigma_tot ,sigma_max ,sigma_S ,E_b'\
-                +', b, e, P, P__1, K_A, T_nom, v_opt '\
-                +',d_dg ,d_dk ,z_g ,z_k ,beta_k ,e__1 ,e__1_LL ,e__1_UL ,p ,L_d ,L ,L__1 ,x ,y ,b__1 '\
-                +',F__1_t ,P_N ,U_z ,c_1 ,c_2 ,P_spec ,T_max ,T_spec ,epsilon_1 ,epsilon_2 ,k_1 ,epsilon_tot,z,z_i '\
+                +', b, e, P, Pprime, K_A, T_nom, v_opt '\
+                +',d_dg ,d_dk ,z_g ,z_k ,beta_k ,eprime ,eprime_LL ,eprime_UL ,p ,L_d ,L ,Lprime ,x ,y ,bprime '\
+                +',Fprime_t ,P_N ,U_z ,c_1 ,c_2 ,P_spec ,T_max ,T_spec ,epsilon_1 ,epsilon_2 ,k_1 ,epsilon_tot,z,z_i '\
                 +',d_w ,d_d ,h_b ,n ,zz, f_B ,F_max ,n_1 ,n_2 ,T_1 ,T_2 ,eta ')
     
     #create dictionary of symbols to be used by help function
@@ -79,7 +79,7 @@ class Belt:
           ,_b:        'b             # [mm] belt width, table {tabel 16-9}'\
           ,_e:        'e             # [mm] belt length'\
           ,_P:        'P             # [W] Power to transmit (nominal value)'\
-          ,_P__1:     'P__1          # [W] Power to transmit with integrated safety factor'\
+          ,_Pprime:     'Pprime          # [W] Power to transmit with integrated safety factor'\
           ,_K_A:      'K_A           # [] correction  use-factor {tabel 3-5}'\
           ,_T_nom:    'T_nom         # [Nm] nominal Torque '\
           ,_v_opt:    'v_opt         # [m/s] optimal belt speed'\
@@ -88,17 +88,17 @@ class Belt:
           ,_z_g:      'z_g           # [] number of teeth on bigger disk, in case of toothed belt'\
           ,_z_k:      'z_k           # [] number of teeht on smaller disk, in case of toothed belt'\
           ,_beta_k:   'beta_k        # [°] Circumferential  angle of the belt of the small disk'\
-          ,_e__1:     "e__1          # [mm] e': the global shaft distance"\
-          ,_e__1_LL:  "e__1_LL       # [mm] lower limit on e': the global shaft distance"\
-          ,_e__1_UL:  "e__1_UL       # [mm] Upper Limit on e': the global shaft distance"\
+          ,_eprime:     "eprime          # [mm] e': the global shaft distance"\
+          ,_eprime_LL:  "eprime_LL       # [mm] lower limit on e': the global shaft distance"\
+          ,_eprime_UL:  "eprime_UL       # [mm] Upper Limit on e': the global shaft distance"\
           ,_p:        'p             # [mm] pitch of the toothed belt'\
           ,_L_d:      'L_d           # [mm] belt length, normed length'\
           ,_L:        'L             # [mm] belt length, reference length'\
-          ,_L__1:     'L__1          # [mm] belt length, theoretical length'\
+          ,_Lprime:     'Lprime          # [mm] belt length, theoretical length'\
           ,_x:        'x             # [mm] tensioning length'\
           ,_y:        'y             # [mm] mounting length'\
-          ,_b__1:     'b__1          # [mm] belt width, theoretical length, '\
-          ,_F__1_t:   'F__1_t         # [N/mm] specific load {tabel 16-8}'\
+          ,_bprime:     'bprime          # [mm] belt width, theoretical length, '\
+          ,_Fprime_t:   'Fprime_t         # [N/mm] specific load {tabel 16-8}'\
           ,_P_N:      'P_N            # [W] nominal power of one belt or rib, {tabel 16-15} '\
           ,_U_z:      'U_z            # [W] ratio bonus when i>1, {tabel 16-16} '\
           ,_c_1:      'c_1            # [] angle factor when beta_1 <: 180°, {tabel 16-17}'\
@@ -166,7 +166,7 @@ class Belt:
         self.b=self._b
         self.e=self._e
         self.P=self._P
-        self.P__1=self._P__1
+        self.Pprime=self._Pprime
         self.K_A=self._K_A
         self.T_nom=self._T_nom
         self.v_opt=self._v_opt
@@ -175,17 +175,17 @@ class Belt:
         self.z_g=self._z_g
         self.z_k=self._z_k
         self.beta_k=self._beta_k
-        self.e__1=self._e__1
-        self.e__1_LL=self._e__1_LL
-        self.e__1_UL=self._e__1_UL
+        self.eprime=self._eprime
+        self.eprime_LL=self._eprime_LL
+        self.eprime_UL=self._eprime_UL
         self.p=self._p
         self.L_d=self._L_d
         self.L=self._L
-        self.L__1=self._L__1
+        self.Lprime=self._Lprime
         self.x=self._x
         self.y=self._y
-        self.b__1=self._b__1
-        self.F__1_t=self._F__1_t
+        self.bprime=self._bprime
+        self.Fprime_t=self._Fprime_t
         self.P_N=self._P_N
         self.U_z=self._U_z
         self.c_1=self._c_1
@@ -223,9 +223,9 @@ class Belt:
                   ,psi=None, v_1=None, v_2=None\
                   ,i=None, d_1=None, d_2=None, t=None\
                   ,sigma_1=None,sigma_2=None,sigma_b=None,sigma_c=None,sigma_N=None,sigma_tot=None,sigma_max=None,sigma_S=None,E_b=None\
-                  ,b=None, e=None, P=None, P__1=None, K_A=None, T_nom=None, v_opt=None\
-                  ,d_dg=None ,d_dk=None ,z_g=None ,z_k=None ,beta_k=None ,e__1=None, e__1_LL=None, e__1_UL=None ,p=None ,L_d=None ,L=None ,L__1=None ,x=None ,y=None ,b__1=None\
-                  ,F__1_t=None ,P_N=None ,U_z=None ,c_1=None ,c_2=None ,P_spec=None ,T_max=None ,T_spec=None ,epsilon_1=None ,epsilon_2=None ,k_1=None ,epsilon_tot=None ,z=None , z_i=None\
+                  ,b=None, e=None, P=None, Pprime=None, K_A=None, T_nom=None, v_opt=None\
+                  ,d_dg=None ,d_dk=None ,z_g=None ,z_k=None ,beta_k=None ,eprime=None, eprime_LL=None, eprime_UL=None ,p=None ,L_d=None ,L=None ,Lprime=None ,x=None ,y=None ,bprime=None\
+                  ,Fprime_t=None ,P_N=None ,U_z=None ,c_1=None ,c_2=None ,P_spec=None ,T_max=None ,T_spec=None ,epsilon_1=None ,epsilon_2=None ,k_1=None ,epsilon_tot=None ,z=None , z_i=None\
                   ,d_w=None ,d_d=None ,h_b=None ,n=None ,zz=None,f_B=None ,F_max=None ,n_1=None ,n_2=None ,T_1=None ,T_2=None ,eta=None):
         """
         calculate specific values, 
@@ -269,7 +269,7 @@ class Belt:
                   ,self._b:(b if b is not None else self.b)\
                   ,self._e:(e if e is not None else self.e)\
                   ,self._P:(P if P is not None else self.P)\
-                  ,self._P__1:(P__1 if P__1 is not None else self.P__1)\
+                  ,self._Pprime:(Pprime if Pprime is not None else self.Pprime)\
                   ,self._K_A:(K_A if K_A is not None else self.K_A)\
                   ,self._T_nom:(T_nom if T_nom is not None else self.T_nom)\
                   ,self._v_opt:(v_opt if v_opt is not None else self.v_opt)\
@@ -278,17 +278,17 @@ class Belt:
                   ,self._z_g:(z_g if z_g is not None else self.z_g)\
                   ,self._z_k:(z_k if z_k is not None else self.z_k)\
                   ,self._beta_k:(beta_k if beta_k is not None else self.beta_k)\
-                  ,self._e__1:(e__1 if e__1 is not None else self.e__1)\
-                  ,self._e__1_LL:(e__1_LL if e__1_LL is not None else self.e__1_LL)\
-                  ,self._e__1_UL:(e__1_UL if e__1_UL is not None else self.e__1_UL)\
+                  ,self._eprime:(eprime if eprime is not None else self.eprime)\
+                  ,self._eprime_LL:(eprime_LL if eprime_LL is not None else self.eprime_LL)\
+                  ,self._eprime_UL:(eprime_UL if eprime_UL is not None else self.eprime_UL)\
                   ,self._p:(p if p is not None else self.p)\
                   ,self._L_d:(L_d if L_d is not None else self.L_d)\
                   ,self._L:(L if L is not None else self.L)\
-                  ,self._L__1:(L__1 if L__1 is not None else self.L__1)\
+                  ,self._Lprime:(Lprime if Lprime is not None else self.Lprime)\
                   ,self._x:(x if x is not None else self.x)\
                   ,self._y:(y if y is not None else self.y)\
-                  ,self._b__1:(b__1 if b__1 is not None else self.b__1)\
-                  ,self._F__1_t:(F__1_t if F__1_t is not None else self.F__1_t)\
+                  ,self._bprime:(bprime if bprime is not None else self.bprime)\
+                  ,self._Fprime_t:(Fprime_t if Fprime_t is not None else self.Fprime_t)\
                   ,self._P_N:(P_N if P_N is not None else self.P_N)\
                   ,self._U_z:(U_z if U_z is not None else self.U_z)\
                   ,self._c_1:(c_1 if c_1 is not None else self.c_1)\
@@ -348,11 +348,11 @@ class Belt:
         """ muprime = mu / sin(alpha/2 * pi/180)
             be carefull when using this function
             you can easily create an unwanted loop e.g. 
-            b.mu = b.E16_1B_SetMu__1  
+            b.mu = b.E16_1B_SetMuprime  
             will create a loop because self.mu is inside of the equation itself
             solution is to add an explicit reïnitialisation to the symbol mu
             b.mu = b._mu
-            b.mu = b.E16_1B_SetMu__1
+            b.mu = b.E16_1B_SetMuprime
         """
         muprime = self.mu / sp.sin( self.alpha/2 * sp.pi/180)
         return muprime
@@ -509,37 +509,37 @@ class Belt:
         return d_dg
         
     def E16_21A_ShaftDistanceLowerLimit(self):
-        """ e__1 = 0.7 * (d_dg + d_dk) 
+        """ eprime = 0.7 * (d_dg + d_dk) 
             applies to flat and V belts
         """
-        e__1_LL = 0.7 * (self.d_dg + self.d_dk)
-        return e__1_LL
+        eprime_LL = 0.7 * (self.d_dg + self.d_dk)
+        return eprime_LL
         
     def E16_21B_ShaftDistanceLowerLimit(self):
-        """ e__1 = 0.5 * (d_dg + d_dk) +15
+        """ eprime = 0.5 * (d_dg + d_dk) +15
             applies to flat and V belts
         """
-        e__1_LL = 0.5 * (self.d_dg + self.d_dk) + 15
-        return e__1_LL
+        eprime_LL = 0.5 * (self.d_dg + self.d_dk) + 15
+        return eprime_LL
         
     def E16_21_ShaftDistanceUpperLimit(self):
-        """ e__1 = 2 * (d_dg + d_dk) """
-        e__1_LL = 2 * (self.d_dg + self.d_dk)
-        return e__1_LL
+        """ eprime = 2 * (d_dg + d_dk) """
+        eprime_LL = 2 * (self.d_dg + self.d_dk)
+        return eprime_LL
         
     def E16_22_FinalShaftDistance(self):
         """ e = L_d/4 - pi/8 * (d_dg+d_dk) + sqrt( (L_d/4 - pi/8 * (d_dg+d_dk))**2 - ((d_dg-d_dk)**2)/8 ) """
         e = self.L_d/4 - sp.pi/8 * (self.d_dg+self.d_dk) + \
-                 sp.sqrt( (self.L_d/4 - sp.pi/8 * ((self.d_dg+self.d_dk))**2)\
+                 sp.sqrt( ((self.L_d/4 - sp.pi/8 * (self.d_dg+self.d_dk))**2)\
                           - ((self.d_dg-self.d_dk)**2)/8 )
         return e
              
     def E16_23_TheoreticalBeltLength(self):
-        """ L__1 = 2 * e__1  + pi/2*(d_dg+d_dk) + ((d_dg-d_dl)**2)/(4*e__1) """
-        L__1 = 2 * self.e__1\
+        """ Lprime = 2 * eprime  + pi/2*(d_dg+d_dk) + ((d_dg-d_dl)**2)/(4*eprime) """
+        Lprime = 2 * self.eprime\
                     + sp.pi/2*(self.d_dg+self.d_dk)\
-                    + ((self.d_dg-self.d_dk)**2)/(4*self.e__1)
-        return L__1
+                    + ((self.d_dg-self.d_dk)**2)/(4*self.eprime)
+        return Lprime
                     
     def E16_24A_circumfranceAngle(self):
         """ beta_k = 2 * acos((d_dg - d_dk)/(2*e)) / pi * 180 
@@ -585,22 +585,22 @@ class Belt:
         return y
         
     def E16_27_FrictionForce(self):       
-        """ F_t = P__1 / v """
-        F_t = self.P__1 / self.v 
+        """ F_t = Pprime / v """
+        F_t = self.Pprime / self.v 
         return F_t
     
     def E16_28_BeltWidth(self):
-        """ b__1 = F_t /  F__1_t 
+        """ bprime = F_t /  Fprime_t 
             applies to flat belt
         """
-        b__1 = self.F_t / self.F__1_t
-        return b__1
+        bprime = self.F_t / self.Fprime_t
+        return bprime
         
     def E16_29_NumberOfBelts(self):
-        """ z = P__1 / ( (P__N + U__z)*c_1*c_2)  
+        """ z = Pprime / ( (P__N + U__z)*c_1*c_2)  
             applies to V belts an poly V belts     
         """
-        z = self.P__1 / ( (self.P__N + self.U__z)*self.c_1*self.c_2) 
+        z = self.Pprime / ( (self.P__N + self.U__z)*self.c_1*self.c_2) 
         return z
         
     def E16_30_NumberOfInteractingTeeth(self):
@@ -609,10 +609,10 @@ class Belt:
         return z_i
         
     def E16_31_MinimumBeltWidth(self):
-        """ b >= P__1 / (z_k*z_i*T_spec) 
+        """ b >= Pprime / (z_k*z_i*T_spec) 
             applies to Toothed Belt
         """
-        b = self.P__1 / (self.z_k * self.z_i * self.T_spec)
+        b = self.Pprime / (self.z_k * self.z_i * self.T_spec)
         return b
         
     def E16_32_MinimumBeltWidth(self):
@@ -633,8 +633,8 @@ class Belt:
         return F_a
         
     def E16_34_AxleLoad(self):
-        """ F_aO =(epsilon_1+epsilon2)*k_1**b__1 """
-        F_a0 = (self.epsilon_1 + self.epsilon_2) * self.k_1 * self.b__1
+        """ F_aO =(epsilon_1+epsilon2)*k_1**bprime """
+        F_a0 = (self.epsilon_1 + self.epsilon_2) * self.k_1 * self.bprime
         return F_a0
         
     def E16_35_AxleLoadValeus(self):
