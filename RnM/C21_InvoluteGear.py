@@ -699,8 +699,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_1B_PitchCircleDiameter(self):
-        """ d = 2m"""
-        p_gem = 2 * self.m
+        """ d = z* m"""
+        p_gem = self.z * self.m
         return p_gem
 
     def E21_2A_BaseCircleDiameter(self):
