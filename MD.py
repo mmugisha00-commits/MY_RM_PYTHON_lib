@@ -19,7 +19,6 @@ By using these files you commit to adhering to this condition !
 import sympy as sp
 import numpy as np
 import matplotlib.pyplot as plt
-%matplotlib widget
 from IPython.display import display
 
 from RnM.C2_Tolerance import Tolerance as Tolerance
@@ -182,7 +181,7 @@ def substitute(MyExp,ElInstance,**kwargs):
     return MyNewExp
 
 
-def reorderEquation(self, Lhand, ExpIn, Var2Ext):
+def reorderEquation(Lhand, ExpIn, Var2Ext):
     """
     Lhand:      a text with the sympbol on the left hand side, written as a text e.g. 'F_t'
     ExpIn:      the symbolic expression for the value on the left had side
