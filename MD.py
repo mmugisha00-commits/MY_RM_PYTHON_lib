@@ -19,6 +19,7 @@ By using these files you commit to adhering to this condition !
 import sympy as sp
 import numpy as np
 import matplotlib.pyplot as plt
+%matplotlib widget
 from IPython.display import display
 
 from RnM.C2_Tolerance import Tolerance as Tolerance
