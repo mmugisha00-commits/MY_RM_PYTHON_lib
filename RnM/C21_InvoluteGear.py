@@ -862,8 +862,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_12_EngagementPath(self):
-        """ g_a = 0.5 * (sqrt(d_a1^2-d_b1^2) + z_2/|z_2| * sqrt(d_a2^2 - d_b2^2) - a_d*sin(alpha)"""
-        p_gem = 0.5 * (sp.sqrt(self.d_a1^2 - self.d_b1^2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(self.d_a2^2 - self.d_b2^2)) - self.a_d * sp.sin(self.alpha)
+        """ g_a = 0.5 * (sqrt(d_a1**2-d_b1**2) + z_2/|z_2| * sqrt(d_a2**2 - d_b2**2) - a_d*sin(alpha)"""
+        p_gem = 0.5 * (sp.sqrt(self.d_a1**2 - self.d_b1**2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(self.d_a2**2 - self.d_b2**2)) - self.a_d * sp.sin(self.alpha)
         return p_gem
 
     def E21_13A_EngagementQuotient(self):
@@ -872,13 +872,13 @@ class InvoluteGear:
         return p_gem
 
     def E_21_13B_EngagementQuotient(self):
-        """ epsilon_a = (0.5 * (sqrt(d_a1^2-d_b1^2) + z_2/|z_2| * sqrt(d_a2^2 - d_b2^2) - a_d*sin(alpha)) / (pi * m * cos(alpha)"""
-        p_gem = (0.5 * (sp.sqrt(self.d_a1 ^ 2 - self.d_b1 ^ 2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(
-            self.d_a2 ^ 2 - self.d_b2 ^ 2)) - self.a_d * sp.sin(self.alpha)) / (sp.pi * self.m * sp.cos(self.alpha))
+        """ epsilon_a = (0.5 * (sqrt(d_a1**2-d_b1**2) + z_2/|z_2| * sqrt(d_a2**2 - d_b2**2) - a_d*sin(alpha)) / (pi * m * cos(alpha)"""
+        p_gem = (0.5 * (sp.sqrt(self.d_a1 ** 2 - self.d_b1 ** 2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(
+            self.d_a2 ** 2 - self.d_b2 ** 2)) - self.a_d * sp.sin(self.alpha)) / (sp.pi * self.m * sp.cos(self.alpha))
         return p_gem
 
     def E21_14_TheoreticalNumberOfTeeth(self):
-        """ z_g 2 / sin(alpha)^2"""
+        """ z_g 2 / sin(alpha)**2"""
         p_gem = 2 / (sp.sin(self.alpha) * sp.sin(self.alpha))
         return p_gem
 
@@ -1008,8 +1008,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_26_EngagementQuotient(self):
-        """ epsilon_a = (0.5 * (sqrt(d_a1^2 - d_b1^2) + z_2 / abs(z_2) * sqrt(d_a2^2 - d_b2^2)) - a * sin(alpha_r) / (pi * m * cos(alpha)) """
-        p_gem = (0.5 * (sp.sqrt(self.d_a1 ^ 2 - self.d_b1 ^ 2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(self.d_a2 ^ 2 - self.d_b2 ^ 2)) - self.a * sp.sin(self.alpha_r)) / (sp.pi * self.m * sp.cos(self.alpha))
+        """ epsilon_a = (0.5 * (sqrt(d_a1**2 - d_b1**2) + z_2 / abs(z_2) * sqrt(d_a2**2 - d_b2**2)) - a * sin(alpha_r) / (pi * m * cos(alpha)) """
+        p_gem = (0.5 * (sp.sqrt(self.d_a1 ** 2 - self.d_b1 ** 2) + (self.z_2 / abs(self.z_2)) * sp.sqrt(self.d_a2 ** 2 - self.d_b2 ** 2)) - self.a * sp.sin(self.alpha_r)) / (sp.pi * self.m * sp.cos(self.alpha))
         return p_gem
 
     def E21_27A_NominalToothThickness(self):
@@ -1123,13 +1123,13 @@ class InvoluteGear:
         return p_gem
 
     def E21_65A_ModulusForCylindricalGearsWithHardenedFlanks(self):
-        """ m__2_n = 1.85 * (((T_1eq * cos^2(beta)) / (z_1^2 * psi_d * sigma_(F)Vlim1))^(1/3) """
-        p_gem = 1.85 * ((self.T_1eq * sp.cos(self.beta)**2) / self.z_1 ^ 2 * self.psi_d * self.sigma_FVLim1) ^ (1/3)
+        """ m__2_n = 1.85 * (((T_1eq * cos**2(beta)) / (z_1**2 * psi_d * sigma_(F)Vlim1))**(1/3) """
+        p_gem = 1.85 * ((self.T_1eq * sp.cos(self.beta)**2) / self.z_1 ** 2 * self.psi_d * self.sigma_FVLim1) ** (1/3)
         return p_gem
 
     def E21_65B_ModulusForCylindricalGearsUnhardenedAndUntampered(self):
-        """ m__3_n = (95 * cos(beta)) / z_1 *((T_1 * (u + 1)) / (psi_d * siga_HLim^2 * u))^(1/3)"""
-        p_gem = (95 * sp.cos(self.beta)) / self.z_1 * ((self.T_1 * (self.u +1)) / (self.psi_d * self.sigma_HLim^2 * self.u))^(1/3)
+        """ m__3_n = (95 * cos(beta)) / z_1 *((T_1 * (u + 1)) / (psi_d * siga_HLim**2 * u))**(1/3)"""
+        p_gem = (95 * sp.cos(self.beta)) / self.z_1 * ((self.T_1 * (self.u +1)) / (self.psi_d * self.sigma_HLim**2 * self.u))**(1/3)
         return p_gem
 
     def E21_66_NominalTorque(self):
@@ -1188,13 +1188,13 @@ class InvoluteGear:
         return p_gem
 
     def E21_74C_LoadConcentrationFactors(self):
-        """ K_VBeta = K_HBeta ^ N_F"""
-        p_gem = self.K_HBeta ^ self.N_f
+        """ K_VBeta = K_HBeta ** N_F"""
+        p_gem = self.K_HBeta ** self.N_f
         return p_gem
 
     def E21_75_FlankLineDeviationDueToDeformation(self):
-        """ 0.023 * (F_m / b) * [|0.7 + k__1 * (l *s / d_1 ^ 2) * ( d_1 / d_as)^4| + 0.3] (b / d_1)^2"""
-        p_gem = 0.023 * (self.F_m / self.b) * (abs(0.7 + self.K__1 * (self.l * self.s / self.d_1^2) * (self.d_1 / self.d_as)^4) + 0.3) * (self.b / self.d_1)^2
+        """ 0.023 * (F_m / b) * [|0.7 + k__1 * (l *s / d_1 ** 2) * ( d_1 / d_as)**4| + 0.3] (b / d_1)**2"""
+        p_gem = 0.023 * (self.F_m / self.b) * (abs(0.7 + self.K__1 * (self.l * self.s / self.d_1**2) * (self.d_1 / self.d_as)**4) + 0.3) * (self.b / self.d_1)**2
         return p_gem
 
     def E21_76A_ManufacturingDependantFlankDeviation(self):
@@ -1203,8 +1203,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_76B_ManufacturingDependantFlankDeviation(self):
-        """ f_ma = c * 4.16 * b^0.14 * q_H"""
-        p_gem = self.c * 4.16 * self.b^0.14 * self.q_H
+        """ f_ma = c * 4.16 * b**0.14 * q_H"""
+        p_gem = self.c * 4.16 * self.b**0.14 * self.q_H
         return p_gem
 
     def E21_77_EffectiveDeviationFromFlank(self):
@@ -1218,8 +1218,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_79_ExponentForFactorOfToothBase(self):
-        """ N_v = (b/h)^2 / [1 + b/h + (b/h)^2]"""
-        p_gem = (self.b / self.h)^2 / (1 + self.b / self.h + (self.b / self.h)^2)
+        """ N_v = (b/h)**2 / [1 + b/h + (b/h)**2]"""
+        p_gem = (self.b / self.h)**2 / (1 + self.b / self.h + (self.b / self.h)**2)
         return p_gem
 
     def E21_80A_PerimeterFactor(self):
@@ -1268,8 +1268,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_86A_MaximumStress(self):
-        """ sigma_HMax = sqrt(F * E / (2 * pi * (1- nu)^2 * b * rho)"""
-        p_gem = sp.sqrt(self.F * self.E / (2 * sp.pi * (1 - self.nu^2) * self.b * self.rho))
+        """ sigma_HMax = sqrt(F * E / (2 * pi * (1- nu)**2 * b * rho)"""
+        p_gem = sp.sqrt(self.F * self.E / (2 * sp.pi * (1 - self.nu**2) * self.b * self.rho))
         return p_gem
 
     def E21_86B_MaximumStress(self):
@@ -1278,8 +1278,8 @@ class InvoluteGear:
         return  p_gem
 
     def E21_87A_StressInPoleC(self):
-        """ sigma_HC = sqrt(0.175 * F_t * E * (u+1) * 2 / (b * d_1 * u * cos^2(alpha) * tan(alpha_r)))"""
-        p_gem = sp.sqrt(0.175 * self.F_t * self.E * (self.u + 1) * 2 / (self.b * self.d_1 * self.u * sp.cos(self.alpha)^2 * sp.tan(self.alpha_r)))
+        """ sigma_HC = sqrt(0.175 * F_t * E * (u+1) * 2 / (b * d_1 * u * cos**2(alpha) * tan(alpha_r)))"""
+        p_gem = sp.sqrt(0.175 * self.F_t * self.E * (self.u + 1) * 2 / (self.b * self.d_1 * self.u * sp.cos(self.alpha)**2 * sp.tan(self.alpha_r)))
         return p_gem
 
     def E21_87B_StressInPoleC(self):
