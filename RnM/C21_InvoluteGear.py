@@ -24,7 +24,7 @@ class InvoluteGear:
       _k__star , _x_1 , _x_2 , _V_1 , _V_2 , _d_y , _a_a , _a_sp , _e_y , _e , _Nu , _SigmaA_sti , _Deltaj_ae , _SigmaA_sni , _beta ,
       _SigmaA_ste , _Deltaj_ai , _SigmaA_sne , _j_tMax , _j_tMin , _A_a , _a_n , _z_n , _W_k , _j_a , _d_sp , _s_a , _s_y ,
       _epsilon_a , _x_limit , _i , _d_v12 , _i_1 , _i_2 , _i_n , _u_1 , _u_2 , _u_n , _m__1_n , _d_shaft , _m__2_n ,
-      _m__3_n , _phi_d , _sigma_FVLim1 , _T_1eq , _T_1 , _sigma_HLim , _T_1Nom , _F_t1 , _T_2Nom , _F_t2 , _F_t12 ,
+      _m__3_n , _psi_d , _sigma_FVLim1 , _T_1eq , _T_1 , _sigma_HLim , _T_1Nom , _F_t1 , _T_2Nom , _F_t2 , _F_t12 ,
       _F_bn12 , _T_12 , _d_r12 , _F_r12 , _F_a12 , _K_v , _K_1 , _K_A , _b , _K_2 , _K_3 , _K_HBeta , _K_VBeta ,
       _F_betaY , _F_m , _N_f , _f_as , _K__1 , _l , _s , _d_as , _f_ma , _q_H , _F_betaX , _F_betaXMin , _y_beta ,
       _N_v , _h , _K_HAlpha , _K_VAlpha , _c_gama , _f_pe , _y_a , _F_tH , _epsilon_gama , _K_VTot , _K_V , _K_VX ,
@@ -37,7 +37,7 @@ class InvoluteGear:
                ' ,omega_2 ,n_1 ,n_2 ,z_bigWheel ,z_smallWheel ,d_a1 ,a_d ,u ,d_a2 ,d_b1 ,d_b2 ,g_a ,p_i ,epsilon_alpha ,x'
                ' ,V ,z__1_g ,z_g ,d_r1 ,d_r2 ,alpha_r ,a ,k ,k__star ,x_1 ,x_2 ,V_1 ,V_2 ,d_y ,a_a ,a_sp ,e_y ,e ,Nu ,SigmaA_sti'
                ' ,Deltaj_ae ,SigmaA_sni ,beta ,SigmaA_ste ,Deltaj_ai ,SigmaA_sne ,j_tMax ,j_tMin ,A_a ,a_n ,z_n ,W_k ,j_a ,d_sp ,s_a ,s_y ,'
-               'epsilon_a ,x_limit ,i ,d_v12 ,i_1 ,i_2 ,i_n ,u_1 ,u_2 ,u_n ,m__1_n ,d_shaft ,m__2_n ,m__3_n ,phi_d ,'
+               'epsilon_a ,x_limit ,i ,d_v12 ,i_1 ,i_2 ,i_n ,u_1 ,u_2 ,u_n ,m__1_n ,d_shaft ,m__2_n ,m__3_n ,psi_d ,'
                'sigma_FVLim1 ,T_1eq ,T_1 ,sigma_HLim ,T_1Nom ,F_t1 ,T_2Nom ,F_t2 ,F_t12 ,F_bn12 ,T_12 ,d_r12 ,F_r12 ,'
                'F_a12 ,K_v ,K_1 ,K_A ,b ,K_2 ,K_3 ,K_HBeta ,K_VBeta ,F_betaY ,F_m ,N_f ,f_as ,K__1 ,l ,s ,d_as ,f_ma ,'
                'q_H ,F_betaX ,F_betaXMin ,y_beta ,N_v ,h ,K_HAlpha ,K_VAlpha ,c_gama ,f_pe ,y_a ,F_tH ,epsilon_gama ,'
@@ -144,7 +144,7 @@ class InvoluteGear:
         , _d_shaft:       'd_shaft        # [mm] diameter of shaft' \
         , _m__2_n:        'm__2_n         # [] modulus for shaft distance a' \
         , _m__3_n:        'm__3_n         # [] modulus for shaft distance a' \
-        , _phi_d:         'phi_d          # [] width-diameter ratio according to table 21-14a' \
+        , _psi_d:         'psi_d          # [] width-diameter ratio according to table 21-14a' \
         , _sigma_FVLim1:  'sigma_FVLim1   # [] resistance to tooth fracture of the pinion tooth base according to '
                                              'tables 20-1 and 20-2' \
         , _T_1eq:         'T_1eq          # [Nm] torque to be transmitted through the gear pair' \
@@ -343,7 +343,7 @@ class InvoluteGear:
         self.d_shaft = self._d_shaft
         self.m__2_n = self._m__2_n
         self.m__3_n = self._m__3_n
-        self.phi_d = self._phi_d
+        self.psi_d = self._psi_d
         self.sigma_FVLim1 = self._sigma_FVLim1
         self.T_1eq = self._T_1eq
         self.T_1 = self._T_1
@@ -452,7 +452,7 @@ class InvoluteGear:
                   ,Nu=None ,SigmaA_sti=None ,Deltaj_ae=None ,SigmaA_sni=None ,beta=None ,SigmaA_ste=None ,Deltaj_ai=None ,SigmaA_sne=None ,j_tMax=None
                   ,j_tMin=None ,A_a=None ,a_n=None ,z_n=None ,W_k=None ,j_a=None ,d_sp=None ,s_a=None ,s_y=None
                   ,epsilon_a=None ,x_limit=None ,i=None ,d_v12=None ,i_1=None ,i_2=None ,i_n=None ,u_1=None ,u_2=None
-                  ,u_n=None ,m__1_n=None ,d_shaft=None ,m__2_n=None ,m__3_n=None ,phi_d=None ,sigma_FVLim1=None
+                  ,u_n=None ,m__1_n=None ,d_shaft=None ,m__2_n=None ,m__3_n=None ,psi_d=None ,sigma_FVLim1=None
                   ,T_1eq=None ,T_1=None ,sigma_HLim=None ,T_1Nom=None ,F_t1=None ,T_2Nom=None ,F_t2=None ,F_t12=None
                   ,F_bn12=None ,T_12=None ,d_r12=None ,F_r12=None ,F_a12=None ,K_v=None ,K_1=None ,K_A=None ,b=None
                   ,K_2=None ,K_3=None ,K_HBeta=None ,K_VBeta=None ,F_betaY=None ,F_m=None ,N_f=None ,f_as=None
@@ -565,7 +565,7 @@ class InvoluteGear:
                   ,self._d_shaft:(d_shaft if d_shaft is not None else self.d_shaft)\
                   ,self._m__2_n:(m__2_n if m__2_n is not None else self.m__2_n)\
                   ,self._m__3_n:(m__3_n if m__3_n is not None else self.m__3_n)\
-                  ,self._phi_d:(phi_d if phi_d is not None else self.phi_d)\
+                  ,self._psi_d:(psi_d if psi_d is not None else self.psi_d)\
                   ,self._sigma_FVLim1:(sigma_FVLim1 if sigma_FVLim1 is not None else self.sigma_FVLim1)\
                   ,self._T_1eq:(T_1eq if T_1eq is not None else self.T_1eq)\
                   ,self._T_1:(T_1 if T_1 is not None else self.T_1)\
@@ -1123,13 +1123,13 @@ class InvoluteGear:
         return p_gem
 
     def E21_65A_ModulusForCylindricalGearsWithHardenedFlanks(self):
-        """ m__2_n = 1.85 * (((T_1eq * cos^2(beta)) / (z_1^2 * phi_d * sigma_(F)Vlim1))^(1/3) """
-        p_gem = 1.85 * ((self.T_1eq * sp.cos(self.beta)^2) / self.z_1 ^ 2 * self.phi_d * self.sigma_FVLim1) ^ (1/3)
+        """ m__2_n = 1.85 * (((T_1eq * cos^2(beta)) / (z_1^2 * psi_d * sigma_(F)Vlim1))^(1/3) """
+        p_gem = 1.85 * ((self.T_1eq * sp.cos(self.beta)**2) / self.z_1 ^ 2 * self.psi_d * self.sigma_FVLim1) ^ (1/3)
         return p_gem
 
     def E21_65B_ModulusForCylindricalGearsUnhardenedAndUntampered(self):
-        """ m__3_n = (95 * cos(beta)) / z_1 *((T_1 * (u + 1)) / (phi_d * siga_HLim^2 * u))^(1/3)"""
-        p_gem = (95 * sp.cos(self.beta)) / self.z_1 * ((self.T_1 * (self.u +1)) / (self.phi_d * self.sigma_HLim^2 * self.u))^(1/3)
+        """ m__3_n = (95 * cos(beta)) / z_1 *((T_1 * (u + 1)) / (psi_d * siga_HLim^2 * u))^(1/3)"""
+        p_gem = (95 * sp.cos(self.beta)) / self.z_1 * ((self.T_1 * (self.u +1)) / (self.psi_d * self.sigma_HLim^2 * self.u))^(1/3)
         return p_gem
 
     def E21_66_NominalTorque(self):
