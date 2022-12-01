@@ -214,8 +214,8 @@ class BallBearing:
         L_10 = (self.C / self.P)**self.p
         return L_10
     def E14_5A2_NominalLifeExpectancy(self):
-        """ L_10h = 1e6*L_10/(10*n) """
-        L_10h = 1e6*self.L_10/(10*self.n)
+        """ L_10h = 1e6*L_10/(60*n) """
+        L_10h = 1e6*self.L_10/(60*self.n)
         return L_10h
     
     def E14_5B_standardDynamicLoadValue(self):
@@ -225,7 +225,7 @@ class BallBearing:
     
     def E14_6_EquivalentDynamicLoad(self):
         """ P = X * F_r + Y * F_a """
-        P = self.X * self.F_r +  self.Y + self.F_a 
+        P = self.X * self.F_r +  self.Y * self.F_a 
         return P
     
     def E14_7_CyclicLoad(self):
