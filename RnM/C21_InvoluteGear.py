@@ -1124,7 +1124,7 @@ class InvoluteGear:
 
     def E21_65A_ModulusForCylindricalGearsWithHardenedFlanks(self):
         """ m__2_n = 1.85 * (((T_1eq * cos**2(beta)) / (z_1**2 * psi_d * sigma_(F)Vlim1))**(1/3) """
-        p_gem = 1.85 * ((self.T_1eq * sp.cos(self.beta)**2) / self.z_1 ** 2 * self.psi_d * self.sigma_FVLim1) ** (1/3)
+        p_gem = 1.85 * (self.T_1eq * sp.cos(self.beta)**2) / (self.z_1 ** 2 * self.psi_d * self.sigma_FVLim1) ** (1/3)
         return p_gem
 
     def E21_65B_ModulusForCylindricalGearsUnhardenedAndUntampered(self):
