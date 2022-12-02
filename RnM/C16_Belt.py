@@ -83,8 +83,8 @@ class Belt:
           ,_K_A:      'K_A           # [] correction  use-factor {tabel 3-5}'\
           ,_T_nom:    'T_nom         # [Nm] nominal Torque '\
           ,_v_opt:    'v_opt         # [m/s] optimal belt speed'\
-          ,_d_dg:     'd_dg          # [mm] reference diameter of smaller disk, note explenation equation 16-36'\
-          ,_d_dk:     'd_dk          # [mm] reference diameter of larger disk, note explenation equation 16-36'\
+          ,_d_dg:     'd_dg          # [mm] reference diameter of larger disk, note explenation equation 16-36'\
+          ,_d_dk:     'd_dk          # [mm] reference diameter of smaller disk, note explenation equation 16-36'\
           ,_z_g:      'z_g           # [] number of teeth on bigger disk, in case of toothed belt'\
           ,_z_k:      'z_k           # [] number of teeht on smaller disk, in case of toothed belt'\
           ,_beta_k:   'beta_k        # [°] Circumferential  angle of the belt of the small disk'\
@@ -524,8 +524,8 @@ class Belt:
         
     def E16_21_ShaftDistanceUpperLimit(self):
         """ eprime = 2 * (d_dg + d_dk) """
-        eprime_LL = 2 * (self.d_dg + self.d_dk)
-        return eprime_LL
+        eprime_UL = 2 * (self.d_dg + self.d_dk)
+        return eprime_UL
         
     def E16_22_FinalShaftDistance(self):
         """ e = L_d/4 - pi/8 * (d_dg+d_dk) + sqrt( (L_d/4 - pi/8 * (d_dg+d_dk))**2 - ((d_dg-d_dk)**2)/8 ) """
