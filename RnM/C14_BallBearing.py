@@ -234,9 +234,10 @@ class BallBearing:
         a for loop will loop trhough the lists
         """
         P = 0 
-        for P_i, n_i, q_i in zip(self.P_list, self.n_list, self.q_list):
-            P += (P_i**self.p) * n_i / self.n_m * q_i / 100
-        P = P**(1/self.p)
+        if self.P_list is list and self.n_list is list and self.q_list is list:
+            for P_i, n_i, q_i in zip(self.P_list, self.n_list, self.q_list):
+                P += (P_i**self.p) * n_i / self.n_m * q_i / 100
+            P = P**(1/self.p)
         return P
     
     def E14_8_AverageSpeed(self):
@@ -245,19 +246,21 @@ class BallBearing:
         a for loop will loop through the lists
         """
         n_m = 0
-        for n_i, q_i in zip(self.n_list, self.q_list):
-            n_m += n_i * q_i / 100
+        if self.n_list is list and self.q_list is list:
+            for n_i, q_i in zip(self.n_list, self.q_list):
+                n_m += n_i * q_i / 100
         return n_m
     
     def E14_9_CyclicLoad(self):
         """ P = ( sum(Pn**p*qn/100))**(1/p)
         this function will not work when using symbolic expressions,
-        a for loop will loop trhough the lists
+        a for loop will loop through the lists
         """
         P = 0 
-        for P_i, q_i in zip(self.P_list, self.q_list):
-            P += (P_i**self.p ) * q_i / 100
-        P = P**(1/self.p)
+        if self.P_list is list and self.q_list is list:
+            for P_i, q_i in zip(self.P_list, self.q_list):
+                P += (P_i**self.p ) * q_i / 100
+            P = P**(1/self.p)
         return P
     
     def E14_11A_ModifiedLifeExpectancy(self):
@@ -273,12 +276,13 @@ class BallBearing:
     def E14_12_CyclicLoadL_nah(self):
         """ L_nah = 100 / (sum (qi/Lnahi))
         this function will not work when using symbolic expressions,
-        a for loop will loop trhough the lists
+        a for loop will loop through the lists
         """
         L_nah = 0
-        for q_i, L_nah_i in zip(self.q_list, self.L_nahList):
-            L_nah += q_i/L_nah_i
-        L_nah = 100 / L_nah
+        if self.L_nahList is list:
+            for q_i, L_nah_i in zip(self.q_list, self.L_nahList):
+                L_nah += q_i/L_nah_i
+            L_nah = 100 / L_nah
         return L_nah
     
     def E14_13A_LinearSlideNominalLifeExpectancy(self):
@@ -304,22 +308,24 @@ class BallBearing:
     def E14_15_LinearSlideDynamicLoad(self):
         """ P = (sum (abs(P)**1/p * vi/v_m *q_i / 100))
         this function will not work when using symbolic expressions,
-        a for loop will loop trhough the lists
+        a for loop will loop through the lists
         """
         P = 0
-        for P_i, v_i, q_i in zip(self.P_list, self.v_list, self.q_list):
-            P += ((sp.Abs(P_i))**self.p) * sp.Abs(v_i) / self.v_m * q_i / 100 
-        P = P**(1/self.p)
+        if self.v_list is list and self.q_list is list:
+            for P_i, v_i, q_i in zip(self.P_list, self.v_list, self.q_list):
+                P += ((sp.Abs(P_i))**self.p) * sp.Abs(v_i) / self.v_m * q_i / 100 
+            P = P**(1/self.p)
         return P
     
     def E14_16_LinearSlideAverageSpeed(self):
         """ v_m  = sum (abs(v_i)*q_1/100)
         this function will not work when using symbolic expressions,
-        a for loop will loop trhough the lists
+        a for loop will loop through the lists
         """        
         v_m = 0
-        for v_i, q_i in zip(self.v_list, self.q_list):
-            v_m += sp.Abs(v_i) * q_i / 100
+        if self.v_list is list and self.q_list is list:
+            for v_i, q_i in zip(self.v_list, self.q_list):
+                v_m += sp.Abs(v_i) * q_i / 100
         return v_m
     
     def E14_17_LinearSlideSafetyFactor(self):

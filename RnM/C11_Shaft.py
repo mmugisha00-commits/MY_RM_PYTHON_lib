@@ -345,13 +345,13 @@ class Shaft:
         return T_nom
     
     def E11_11A_TorsionalMoments(self):
-        """T_nom=9550*P/n"""
+        """T_nom=K_A*T_nom"""
         T_eq=self.K_A*self.T_nom
         return T_eq
     
     def E11_11B_TorsionalMoments(self):
-        """T_nom=9550*P/n"""
-        T_eq=9550*self.K_A*self.P/self.n+sp.Su
+        """T_eq=9550*P/n"""
+        T_eq=9550*self.K_A*self.P/self.n
         return T_eq
     
     def E11_18A_AngleOfTorsion(self):
@@ -376,7 +376,8 @@ class Shaft:
     
     def E11_20_TorsionAngle(self):
         """ phi=180/pi*32*T/(pi*G)*SUM(l/d**4)"""
-        phi= 180/sp.pi*32*self.T/(sp.pi*self.G)*self.SUM(self.l/self.d**4)
+        phi= 0 #180/sp.pi*32*self.T/(sp.pi*self.G)*self.SUM(self.l/self.d**4)
+        #!!!!!! SUM TO BE IMPLEMENTED
         return phi
     
     def E11_21_ResultingDeflection(self):
@@ -392,7 +393,8 @@ class Shaft:
     def E11_23_DeflectionUnderF(self):
         """ f_A=6.79*F_A/E*SUM(a_1/d)"""
         (a,i)=sp.symbols('a,i')
-        f_A=6.79*self.F_A/self.E * sp.summation((a(i-1)**3-a(i)**3)/a(i)**4 , (i,1,len(self.a)))  # "*SUM(self.a_1**3/self.d_a1**3+(self.a_2**3-self.a_1**3)/self.d_a2**3+...+(self.a_n**3-self.a_n-1**3)/self.d_an**3)"    #SUM TO BE IMPLEMENTED //a_n, d_an not defined
+        f_A= 0 #6.79*self.F_A/self.E * sp.summation((a(i-1)**3-a(i)**3)/a(i)**4 , (i,1,len(self.a)))  
+        # !!!!!!!!!!!!!! "*SUM(self.a_1**3/self.d_a1**3+(self.a_2**3-self.a_1**3)/self.d_a2**3+...+(self.a_n**3-self.a_n-1**3)/self.d_an**3)"    #SUM TO BE IMPLEMENTED //a_n, d_an not defined
         return f_A
     
     def E11_24_DeflectionUnderF(self):

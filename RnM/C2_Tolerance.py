@@ -69,6 +69,8 @@ class Tolerance:
         self.ei=self._ei
         self.N=self._N
         self.D=self._D
+        self.D_1=self._D_1
+        self.D_2=self._D_2
         self.i=self._i
         self.I=self._I
         self.I_B=self._I_B
@@ -234,7 +236,7 @@ class Tolerance:
 
     def E2_6A2_FittingTollerance(self):
         """ P_T = (G_GB - G_GA) - (G_GK-G_GA) """
-        P_T = (self.G_GB - self.G_GA) - (self.G_GK-self.G_GA)
+        P_T = (self.G_GB - self.G_GA) - (self.G_KB-self.G_GA)
         return P_T
 
     def E2_6B1_FittingTollerance(self):

@@ -10,7 +10,6 @@ By using these files you commit to adhering to this condition !
 import sympy as sp
 from IPython.display import display
 
-
 class ShaftConnection:
     
     #create list of symbols to be used in formula's
@@ -455,7 +454,6 @@ class ShaftConnection:
                   ,self._l_2:(l_2 if l_2 is not None else self.l_2)\
                   ,self._F_VM:(F_VM if F_VM is not None else self.F_VM)\
                       }
-        
         r = MyExpression.evalf(subs = values)
         return(r)
 
@@ -642,7 +640,7 @@ class ShaftConnection:
     def E12_6B_sigma_tIu(self):
         """ sigma_tIu = -1 * (p_F * (1+Q_I**2)/(1-Q_I**2)) """
         sigma_tIu = -1 * (self.p_F *  (1+self.Q_I**2)/(1-self.Q_I**2))
-        return sigma_tIu()
+        return sigma_tIu
     
     def E12_7A_sigma_vUi(self):
         """ sigma_vUi = 2 * p_F / (1-Q_u**2) 
@@ -693,7 +691,7 @@ class ShaftConnection:
     
     def E12_11_epsilon_Iu(self):
         """ epsilon_Iu = (p_F / E_I) *  ( (1+Q_I**2) / (1-Q_I**2) -nu_I ) """
-        epsilon_Iu = (self.p_F / self.E_I) * ( (1+self.Q_I**2 ) / (1-self.QI**2) - self.nu_I)
+        epsilon_Iu = (self.p_F / self.E_I) * ( (1+self.Q_I**2 ) / (1-self.Q_I**2) - self.nu_I)
         return epsilon_Iu
     
     def E12_12_K(self):
@@ -884,7 +882,7 @@ class ShaftConnection:
     
     def E12_36A_D_Uu_HubOuterDiamter(self):
         """ D_Uu = D*sqrt((R_eU+p_N*C)/(R_eU-pN+C))+d """
-        D_Uu = self.D * sp.sqrt((self.R_eU+self.p_N*self.C) /(self.R_eU-self.P_N*self.C) ) + self.d
+        D_Uu = self.D * sp.sqrt((self.R_eU+self.p_N*self.C) /(self.R_eU-self.p_N*self.C) ) + self.d
         return D_Uu
     
     def E12_36B_DIi_HollowShaftInnerDiameter(self):

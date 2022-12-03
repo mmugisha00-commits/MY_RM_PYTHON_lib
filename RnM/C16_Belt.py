@@ -600,7 +600,7 @@ class Belt:
         """ z = Pprime / ( (P__N + U__z)*c_1*c_2)  
             applies to V belts an poly V belts     
         """
-        z = self.Pprime / ( (self.P__N + self.U__z)*self.c_1*self.c_2) 
+        z = self.Pprime / ( (self.P_N + self.U_z)*self.c_1*self.c_2) 
         return z
         
     def E16_30_NumberOfInteractingTeeth(self):
@@ -664,7 +664,7 @@ class Belt:
         f_B = self.v * self.zz / self.L_d
         return f_B
         
-    def E16_TextA_ToothForce(self):
+    def E16_00A_ToothForce(self):
         """ T_max / (d_d / 2) 
             can be found after bending frequency (E16_37), in belt force section
             reference values in tabel {16-19c}

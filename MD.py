@@ -33,7 +33,7 @@ from RnM.C21_InvoluteGear import InvoluteGear as InvoluteGear
 
 # creating units for symbols
 ( kg_, m_, dm_, cm_, mm_, mu_m_, N_, rpm_ , s_, W_, Pa_)= sp.symbols(\
- 'kg_, m_, dm_, cm_, mm_, mu_m_, N_ ,rpm_ , s_ ,W_ ,Pa_')
+ 'kg_, m_, dm_, cm_, mm_, mu_m_, N_ ,rpm_ , s_ ,W_ ,Pa_',positive=True)
 
 
 # -----------------------------------------------------------------------------
@@ -210,3 +210,15 @@ def myHelp(Expression,ElInstance):
         ElInstance = [ElInstance]
     for E in ElInstance:       
         for t in Expression.free_symbols: print(E.listOfSymbols[t])    
+
+
+def set_all_to_positive(Expression):
+    """
+    all symbols in the expression will be set to positive, 
+    this can help when simplification of an expressions fails
+    use with caution
+
+    """
+    temp, temp2 = sp.posify(Expression)
+    temp = temp.subs(temp2)
+    return temp

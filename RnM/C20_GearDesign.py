@@ -181,8 +181,8 @@ class GearDesign:
         return p_gem
 
     def E20_3_ForceSpeedFactorForHelicalGears(self):
-        """ k_s/v = T_2/(a__3 * n_s """
-        p_gem = self.T_2/(self.a^3 * self.n_s)
+        """ k_s/v = T_2/(a**3 * n_s """
+        p_gem = self.T_2/(self.a**3 * self.n_s)
         return p_gem
 
     def E20_4A_TotalTransmissionEfficiency(self):

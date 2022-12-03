@@ -904,7 +904,7 @@ class InvoluteGear:
 
     def E21_17B_NominalSizeOfToothThickness(self):
         """ s = m*(pi/2 + 2 * x * tan(alpha)"""
-        p_gem = self.m(sp.pi / 2 + 2 * self.x * sp.tan(self.alpha))
+        p_gem = self.m*(sp.pi / 2 + 2 * self.x * sp.tan(self.alpha))
         return p_gem
 
     def E21_18A_ToothSpace(self):
@@ -914,7 +914,7 @@ class InvoluteGear:
 
     def E21_18B_ToothSpace(self):
         """ e = m*(pi/2 + 2 * x * tan(alpha)"""
-        p_gem = self.m(sp.pi / 2 + 2 * self.x * sp.tan(self.alpha))
+        p_gem = self.m*(sp.pi / 2 + 2 * self.x * sp.tan(self.alpha))
         return p_gem
 
     def E21_19A_RollerPressureAngle(self):
