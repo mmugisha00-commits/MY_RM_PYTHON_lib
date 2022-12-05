@@ -226,6 +226,7 @@ class BallBearing:
     def E14_6_EquivalentDynamicLoad(self):
         """ P = X * F_r + Y * F_a """
         P = self.X * self.F_r +  self.Y * self.F_a 
+
         return P
     
     def E14_7_CyclicLoad(self):
