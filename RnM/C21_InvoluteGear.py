@@ -1120,7 +1120,7 @@ class InvoluteGear:
 
     def E21_64_ModulusForPinionGearWithDistanceAToShaft(self):
         """ m__2_n = (2 * a * cos(beta)) / ((1 + i)* z_i)"""
-        m__2_n = (2 * self.a * sp.cos(self.beta)) / ((1 + self.i)* self.z_1)
+        m__2_n = (2 * self.a * sp.cos(self.beta)) / ((1 + self.i self.z_1)
         return m__2_n
 
     def E21_65A_ModulusForCylindricalGearsWithHardenedFlanks(self):
@@ -1204,7 +1204,7 @@ class InvoluteGear:
 
     def E21_76A_ManufacturingDependantFlankDeviation(self):
         """ f_ma = c * f_HBeta"""
-        f_ma = self.c * self._f_HBeta
+        f_ma = self.c * self.f_HBeta
         return f_ma
 
     def E21_76B_ManufacturingDependantFlankDeviation(self):
