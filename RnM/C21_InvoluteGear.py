@@ -775,12 +775,12 @@ class InvoluteGear:
 
     def E21_7A_DedendumCircleDiameters(self):
         """ d_v12 = d_12 + 2"""
-        d_v12 = self.d_12 + 2
+        d_v12 = self.d_12 - 2
         return d_v12
 
     def E21_7B_PitchCircleDiameter(self):
         """ d_v12 = m(z_12 + 2.5)"""
-        d_v12 = self.m*(self.z_12 + 2.5)
+        d_v12 = self.m*(self.z_12 - 2.5)
         return d_v12
 
     def E21_8A_ZeroProfileShiftCenterDistance(self):
