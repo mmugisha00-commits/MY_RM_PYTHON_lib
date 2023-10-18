@@ -80,6 +80,18 @@ def m_to_mm(MyExpression):
     MyExp = MyExpression.evalf(subs=m_to_mm)
     return MyExp
 
+def m_to_mu_m(MyExpression):
+    """ convert m to mu_mm """
+    m_to_mu_m = {m_ : 1e6*mu_m_}
+    MyExp = MyExpression.evalf(subs=m_to_mu_m)
+    return MyExp
+
+def mm_to_mu_m(MyExpression):
+    """ convert mm to mu_mm """
+    mm_to_mu_m = {mm_ : 1e3*mu_m_}
+    MyExp = MyExpression.evalf(subs=mm_to_mu_m )
+    return MyExp
+
 
 def rpm_to_rad_s(MyExpression):   
     """ convert rpm to rad/s """
