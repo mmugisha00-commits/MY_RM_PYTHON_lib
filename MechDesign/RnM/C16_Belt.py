@@ -117,16 +117,17 @@ class Belt:
         return F_t    
         
     def E16_1B_Set2muprime(self):
-        """ muprime = mu / sin(alpha/2 * pi/180)
+        """ muprime = mu / sin(alpha/2 )
+            remeber convertion from ° to rad
             be carefull when using this function
             you can easily create an unwanted loop e.g. 
             b.mu = b.E16_1B_SetMuprime  
             will create a loop because self.mu is inside of the equation itself
             solution is to add an explicit reïnitialisation to the symbol mu
-            b.mu = b._mu
-            b.mu = b.E16_1B_SetMuprime
+            b.muprime = b.E16_1B_SetMuprime
+            b.mu = b.muprime
         """
-        muprime = self.mu / sp.sin( self.alpha/2 * sp.pi/180)
+        muprime = self.mu / sp.sin( self.alpha/2)
         return muprime
         
     def E16_2_CircumferenceForce(self) :
@@ -410,7 +411,8 @@ class Belt:
         return F_a0
         
     def E16_35_AxleLoadValeus(self):
-        print("the limts on F_a0 can be found in expression 16_35")
+        """the limts on F_a0 can be found in expression 16_35"""
+        return False
         
     def E16_36_BeltSpeed(self):
         """ v = d_w * pi * n """
