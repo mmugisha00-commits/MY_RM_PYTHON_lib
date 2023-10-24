@@ -137,7 +137,7 @@ class Belt:
     
     def E16_3_Eytelwein(self):
         """ m = exp (mu*beta1) """
-        m = sp.exp(self.mu *  self.beta_1 * sp.pi/180)
+        m = sp.exp(self.mu *  self.beta_1)
         return m
     
     def E16_4_CircumferenceForce(self):
@@ -157,7 +157,7 @@ class Belt:
     
     def E16_6_AxleLoad(self):  
         """ F_a = F_t *  sqrt( m**2 + 1 -2 * m * cos( beta_1 / 180 * pi ) ) / ( m - 1 ) """
-        F_a = self.F_t *  sp.sqrt( self.m**2 + 1 -2 * self.m * sp.cos( self.beta_1 / 180 * sp.pi ) ) / ( self.m - 1 ) 
+        F_a = self.F_t *  sp.sqrt( self.m**2 + 1 -2 * self.m * sp.cos( self.beta_1) ) / ( self.m - 1 ) 
         return F_a
     
     def E16_6B_AxleLoad(self):
@@ -378,7 +378,7 @@ class Belt:
         
     def E16_30_NumberOfInteractingTeeth(self):
         """ z_i = z_k * beta_k / 360 """
-        z_i = self.z_k * self.beta_k / 360
+        z_i = self.z_k * self.beta_k / (2*sp.pi)
         return z_i
         
     def E16_31_MinimumBeltWidth(self):
@@ -397,7 +397,7 @@ class Belt:
         
     def E16_33_AxleLoad(self):
         """ F_a = sqrt(F_1**2 + F_2**2-2*F_1*F_2*cos(beta_k)) """
-        F_a = sp.sqrt(self.F_1**2 + self.F_2**2 - 2*self.F_1*self.F_2*sp.cos(self.beta_k/180*sp.pi))
+        F_a = sp.sqrt(self.F_1**2 + self.F_2**2 - 2*self.F_1*self.F_2*sp.cos(self.beta_k))
         return F_a
         
     def E16_33B_AxleLoad(self):
