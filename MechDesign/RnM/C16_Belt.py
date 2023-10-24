@@ -315,17 +315,17 @@ class Belt:
         return Lprime
                     
     def E16_24A_circumfranceAngle(self):
-        """ beta_k = 2 * acos((d_dg - d_dk)/(2*e)) / pi * 180 
+        """ beta_k = 2 * acos((d_dg - d_dk)/(2*e))
             applies to flat and V belts
         """
-        beta_k = 2 * sp.acos((self.d_dg - self.d_dk)/(2*self.e)) / sp.pi * 180
+        beta_k = 2 * sp.acos((self.d_dg - self.d_dk)/(2*self.e))
         return  beta_k
         
     def E16_24B_circumfranceAngle(self):
-        """ beta_k = 2 * acos(p/pi*(z_g - z_k)/(2*e)) / pi * 180 
+        """ beta_k = 2 * acos(p/pi*(z_g - z_k)/(2*e))
             applies to toothed belt
         """
-        beta_k = 2 * sp.acos(self.p/sp.pi*(self.z_g - self.z_k)/(2*self.e)) / sp.pi * 180
+        beta_k = 2 * sp.acos(self.p/sp.pi*(self.z_g - self.z_k)/(2*self.e))
         return beta_k
     
     def E16_25A_TensioningLength(self):
