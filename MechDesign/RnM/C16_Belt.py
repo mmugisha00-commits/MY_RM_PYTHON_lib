@@ -19,11 +19,11 @@ class Belt:
                     'F_N'       : '[N] normal force needed',\
                     'mu'        : '[] friction coeficient {table 16-1}',\
                     'muprime'   : '[] muprime corrected friction coefficient cfr equation 16.1',\
-                    'alpha'     : '[°] wedge angle of V belt, {table 16-13 & 16-14}',\
+                    'alpha'     : '[] wedge angle of V belt, {table 16-13 & 16-14}',\
                     'F_1'       : '[N] the force in the pulling part of the belt',\
                     'F_2'       : '[N] the force in the "free" part of hte belt ',\
                     'm'         : '[] belt force ratio',\
-                    'beta_1'    : '[°] Circumferentialangle of the belt of the small disk',\
+                    'beta_1'    : '[] Circumferentialangle of the belt of the small disk',\
                     'kappa'     : '[] utilisation factor',\
                     'F_c'       : '[N] centrifugal force',\
                     'A_S'       : '[mm²] belt cross section ',\
@@ -59,7 +59,7 @@ class Belt:
                     'd_dk'      : '[mm] reference diameter of smaller disk, note explenation equation 16-36',\
                     'z_g'       : '[] number of teeth on bigger disk, in case of toothed belt',\
                     'z_k'       : '[] number of teeht on smaller disk, in case of toothed belt',\
-                    'beta_k'    : '[°] Circumferentialangle of the belt of the small disk',\
+                    'beta_k'    : '[] Circumferentialangle of the belt of the small disk',\
                     "eprime"    : "[mm] e' :  the global shaft distance",\
                     "eprime_LL" : "[mm] lower limit on e' :  the global shaft distance",\
                     "eprime_UL" : "[mm] Upper Limit on e' :  the global shaft distance",\
@@ -446,15 +446,7 @@ class Belt:
         F_max = self.T_max / (self.d_d / 2)
         return F_max        
 
-    def E16_00A_PowerToTorqueD1(self):
-        """ T = P / (n_1/60*2*pi) """
-        T = self.P / (self.n_1 / 60 * 2 * sp.pi)
-        return T
 
-    def E16_00B_PowerToTorqueD2(self):
-        """ T = P*eta / (n_2/60*2*pi) """
-        T = self.P * self.eta/ (self.n_2 / 60 * 2 * sp.pi)
-        return T
         
 
     

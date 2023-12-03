@@ -9,7 +9,7 @@ By using these files you commit to adhering to this condition !
 
 import sympy as sp
 from . import MySymbol
-# from ..Units.Units import mm_
+from ..Units.Units import deg_
 
 
 class Shaft:
@@ -17,6 +17,7 @@ class Shaft:
 
     MySymbolDict = {'sigma_bToel' :'[N/mm²] permissible stress, equation {3.26}'  ,\
               'd' :'[mm] Minimum diameter',\
+              'dprime' : '[mm] minimum diameter estimation according to figure {11-21}',\
               'T' :'[N*m] The greatest torque to be transmitted by the shaft',\
               'tau_max' :'[N/m**2] Permissible torsional stress according to equation {3.26}',\
               'd_u' :'[mm] Outside diameter',\
@@ -162,11 +163,13 @@ class Shaft:
     
     def E11_10A_TorsionalMoments(self):
         """T_nom=P/(2*pi*n)"""
+        print('warning: this formale is an explicit change of units, not needed if you correctly implemented units')
         T_nom=self.P/(2*sp.pi*self.n)
         return T_nom
     
     def E11_10B_TorsionalMoments(self):
         """T_nom=9550*P/n"""
+        print('warning: this formale is an explicit change of units, not needed if you correctly implemented units')
         T_nom=9550*self.P/self.n
         return T_nom
     
@@ -180,14 +183,58 @@ class Shaft:
         T_eq=9550*self.K_A*self.P/self.n
         return T_eq
     
+    def E11_12_DesingDiameter(self):
+        """dprime_a = 2.7 * cbrt(T/((1-k**4)*tau_max)"""
+        dprime = 2.7 * sp.cbrt(self.T/((1-self.k**4)*self.tau_max))
+        return dprime
+    
+    def E11_13_DesignDiameter(self):
+        """dprime = 2.7 cbrt(T/tau_t)"""
+        dprime = 2.7*sp.cbrt(self.T/self.tau_t)
+        return dprime
+    
+    def E11_14_DesignDiameter(self):
+        """dprime = 3.5*cbrt(M_v/sigma_b) """
+        dprime = 3.5*sp.cbrt(self.M_v / self.sigma_bToel)
+        return dprime
+    
+    def E11_15_DesignDiameter(self):
+        """dprime = 4.5*cbrt(M_v/sigma_b) """
+        dprime = 4.5*sp.cbrt(self.M_v / self.sigma_bToel)
+        return dprime
+    
+    def E11_16A_DesignDiameter(self):
+        """dprime = 3.4*cbrt(M_b/sigma_b) 
+        using M_b, not M_v"""
+        dprime = 3.4*sp.cbrt(self.M_b / self.sigma_bToel)
+        return dprime
+
+    def E11_16B_DesignDiameter(self):
+        """dprime = 3.4*cbrt(M_b/sigma_b) 
+        using M_v, not M_b"""
+        dprime = 3.4*sp.cbrt(self.M_v / self.sigma_bToel)
+        return dprime
+    
+    def E11_17A_DesingDiameter(self):
+        """dprime_a = 3.4 * cbrt(M_b/((1-k**4)*tau_max)
+        using M_b, not M_v"""
+        dprime = 2.7 * sp.cbrt(self.M_b/((1-self.k**4)*self.sigma_bToel))
+        return dprime
+    
+    def E11_17B_DesingDiameter(self):
+        """dprime_a = 3.4 * cbrt(M_b/((1-k**4)*tau_max)
+        using M_v, not M_b"""
+        dprime = 2.7 * sp.cbrt(self.M_v/((1-self.k**4)*self.sigma_bToel))
+        return dprime
+    
     def E11_18A_AngleOfTorsion(self):
         """ phi= 180°/pi*l*tao_t/(r*G)"""
-        phi=180/sp.pi*self.l*self.tau_t/(self.r*self.G)
+        phi=180*deg_/sp.pi*self.l*self.tau_t/(self.r*self.G)
         return phi
     
     def E11_18B_AngleOfTorsion(self):
         """ phi= 180°/pi*T*l/(G*I_p)"""
-        phi=180/sp.pi*self.T*self.l/(self.G*self.I_p)
+        phi=180*deg_/sp.pi*self.T*self.l/(self.G*self.I_p)
         return phi
     
     def E11_19A_GlobalShaftDiameter(self):
@@ -203,7 +250,7 @@ class Shaft:
     def E11_20_TorsionAngle(self):
         """ phi=180/pi*32*T/(pi*G)*SUM(l/d**4)"""
         phi= 0 #180/sp.pi*32*self.T/(sp.pi*self.G)*self.SUM(self.l/self.d**4)
-        #!!!!!! SUM TO BE IMPLEMENTED
+        print('!!!!!! SUM TO BE IMPLEMENTED by user')
         return phi
     
     def E11_21_ResultingDeflection(self):
@@ -221,11 +268,14 @@ class Shaft:
         (a,i)=sp.symbols('a,i')
         f_A= 0 #6.79*self.F_A/self.E * sp.summation((a(i-1)**3-a(i)**3)/a(i)**4 , (i,1,len(self.a)))  
         # !!!!!!!!!!!!!! "*SUM(self.a_1**3/self.d_a1**3+(self.a_2**3-self.a_1**3)/self.d_a2**3+...+(self.a_n**3-self.a_n-1**3)/self.d_an**3)"    #SUM TO BE IMPLEMENTED //a_n, d_an not defined
+        print('!!!!!! SUM TO BE IMPLEMENTED by user')
         return f_A
     
     def E11_24_DeflectionUnderF(self):
         """ f_A=6.79*F_A/E*SUM(a_1/d)"""
-        f_B=6.79*self.F_B/self.E, "*SUM(self.b_1**3/self.d_b1**3+(self.b_2**3-self.b_1**3)/self.d_b2**3+...(self.b_n**3-self.b_n-1**3)/self.d_bn**3)"    #SUM TO BE IMPLEMENTED //b_n, d_bn not defined
+        f_B= 0
+        # !!!!!!!!!!!!!! "*SUM(self.b_1**3/self.d_b1**3+(self.b_2**3-self.b_1**3)/self.d_b2**3+...(self.b_n**3-self.b_n-1**3)/self.d_bn**3)"    #SUM TO BE IMPLEMENTED //b_n, d_bn not defined
+        print('!!!!!! SUM TO BE IMPLEMENTED by user')
         return f_B
     
     def E11_25_DeflectionUnderF(self):
