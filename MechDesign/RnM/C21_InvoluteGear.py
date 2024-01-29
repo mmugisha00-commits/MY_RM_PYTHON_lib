@@ -317,8 +317,8 @@ class InvoluteGear:
         return p_gem
 
     def E21_7B_PitchCircleDiameter(self):
-        """ d_v12 = m(z_12 + 2.5)"""
-        p_gem = self.m*(self.z_12 + 2.5)
+        """ d_v12 = m(z_12 - 2.5)"""
+        p_gem = self.m*(self.z_12 - 2.5)
         return p_gem
 
     def E21_8A_ZeroProfileShiftCenterDistance(self):
